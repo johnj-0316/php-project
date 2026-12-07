@@ -6,3 +6,5 @@
 db/credentials/.env
 db/credentials/*.local
 
+# Global credentials.
+.env
