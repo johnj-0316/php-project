@@ -51,7 +51,7 @@ $pageTitle = 'Sign up | meluvfud';
                 </div>
 
                 <button class="auth-form__submit" type="submit">Sign up</button>
-                <a class="auth-form__account-link" href="#">Don't have an account?</a>
+                <a class="auth-form__account-link" href="#">I signed up before!</a>
             </form>
         </section>
     </main>
