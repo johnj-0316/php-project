@@ -7,12 +7,10 @@ CREATE TABLE order_notifications (
     created_at        TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE admins (
-    id            BIGSERIAL PRIMARY KEY,
-    username      VARCHAR(100) NOT NULL UNIQUE,
-    password_hash VARCHAR(255) NOT NULL,
-    display_name  VARCHAR(150),
-    created_at    TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    last_login_at TIMESTAMPTZ
+CREATE TABLE user_sessions (
+    session_id_hash CHAR(64) PRIMARY KEY
+                             CHECK (LENGTH(session_id_hash) = 64),
+    user_id         BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    expires_at      TIMESTAMPTZ NOT NULL
 );
 

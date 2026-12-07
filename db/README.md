@@ -32,7 +32,20 @@ From the repository root:
 
 Migrations are transactional and recorded in `schema_migrations`. Running the migration command again skips migrations already applied.
 
-## Admin account
+## User authentication
 
-Do not put a plain-text admin password in a seed file. Generate the hash with PHP's `password_hash()` and insert the resulting hash into `admins` when the admin feature is implemented.
+All customers and administrators authenticate through `users` with a lowercase email
+address and a password. Authorization comes from the related `user_roles` row rather
+than from a separate administrator login table.
+
+Never store or seed plain-text passwords. Generate `users.password_hash` with PHP's
+`password_hash()` and verify login attempts with `password_verify()`.
+
+Authenticated sessions are stored in `user_sessions`. Store a SHA-256 hash of the
+random session token in `session_id_hash`, never the raw token. The raw token belongs
+only in the browser's secure, HTTP-only cookie. Expired sessions can be removed with:
+
+```sql
+DELETE FROM user_sessions WHERE expires_at <= CURRENT_TIMESTAMP;
+```
 
