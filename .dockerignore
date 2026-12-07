@@ -1,0 +1,8 @@
+.git
+.gitignore
+.DS_Store
+
+# Local database credentials must never be copied into the image.
+db/credentials/.env
+db/credentials/*.local
+
