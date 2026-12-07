@@ -52,6 +52,8 @@ if (typeof document !== "undefined") {
     initializeAuthValidation();
 }
 
+// commonjs imports for testing in validation.test.js
+
 if (typeof module !== "undefined" && module.exports) {
     module.exports = {
         validateEmail,
