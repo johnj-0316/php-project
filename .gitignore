@@ -1,0 +1,6 @@
+.DS_Store
+
+# Database credentials and local environment overrides
+db/credentials/.env
+db/credentials/*.local
+

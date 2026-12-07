@@ -1,0 +1,10 @@
+CREATE TABLE fulfillment_methods (
+    id   SMALLSERIAL PRIMARY KEY,
+    name VARCHAR(30) NOT NULL UNIQUE
+);
+
+CREATE TABLE order_statuses (
+    id   SMALLSERIAL PRIMARY KEY,
+    name VARCHAR(30) NOT NULL UNIQUE
+);
+
