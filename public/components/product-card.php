@@ -1,6 +1,6 @@
 <?php
 
 // public/components/product-card.php
-// Interacts with ../index.php, ../../src/services/CatalogService.php,
+// Interacts with ../index.php, ../../src/services/catalogService.php,
 // ../assets/js/catalog.js, and ../assets/js/cart.js.
 

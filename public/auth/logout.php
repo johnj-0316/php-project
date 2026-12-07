@@ -1,5 +1,5 @@
 <?php
 
 // public/auth/logout.php
-// Interacts with ../../src/services/AuthService.php and ../index.php.
+// Interacts with ../../src/services/authService.php and ../index.php.
 
