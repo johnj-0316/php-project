@@ -5,12 +5,12 @@
 // ../auth/logout.php, ../assets/css/app.css, and ../assets/js/cart.js.
 ?>
 <header class="site-header">
-    <nav class="site-nav" aria-label="Main navigation">
+    <nav class="site-nav">
         <a class="site-logo" href="/">meluvfud</a>
 
         <div class="site-nav__actions">
             <a class="site-nav__link" href="#">Browse Menu</a>
-            <a class="button site-nav__button" href="/checkout.php">Order Now</a>
+            <a class="button site-nav__button" href="/auth/register.php">Order Now</a>
         </div>
     </nav>
 </header>
