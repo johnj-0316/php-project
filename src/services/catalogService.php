@@ -5,3 +5,8 @@
 // availability filters, price sorting, and storefront text search.
 // Interacts with productRepository.php.
 
+function getCatalogProducts(PDO $pdo): array
+{
+    return findAvailableProducts($pdo);
+}
+
