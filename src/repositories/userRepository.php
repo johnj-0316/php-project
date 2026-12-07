@@ -3,7 +3,7 @@
 // src/repositories/userRepository.php
 // Provides functions that persist user credentials and role assignments in
 // PostgreSQL.
-// Interacts with db/config/database.php and authService.php.
+// Interacts with db/config/database.php, registerService.php, and loginService.php.
 
 function createCustomerUser(
     PDO $pdo,
@@ -30,5 +30,21 @@ function createCustomerUser(
     }
 
     return (int) $userId;
+}
+
+function findUserByEmail(PDO $pdo, string $email): ?array
+{
+    $statement = $pdo->prepare(
+        "SELECT users.id, users.email, users.password_hash, user_roles.name AS role
+         FROM users
+         JOIN user_roles ON user_roles.id = users.role_id
+         WHERE users.email = :email
+         LIMIT 1"
+    );
+    $statement->execute(['email' => $email]);
+
+    $user = $statement->fetch();
+
+    return $user === false ? null : $user;
 }
 

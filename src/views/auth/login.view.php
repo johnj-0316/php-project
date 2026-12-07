@@ -20,12 +20,18 @@
         </section>
 
         <section class="auth-panel auth-panel--form">
-            <form class="auth-form" action="#" method="post">
+            <form class="auth-form" action="" method="post">
                 <h2 class="auth-title">Welcome back</h2>
 
                 <?php if ($registrationComplete): ?>
                     <p class="auth-form__message auth-form__message--success">
                         Account created. You can sign in now.
+                    </p>
+                <?php endif; ?>
+
+                <?php if ($formError !== null): ?>
+                    <p class="auth-form__message auth-form__message--error">
+                        <?= htmlspecialchars($formError, ENT_QUOTES, 'UTF-8') ?>
                     </p>
                 <?php endif; ?>
 
@@ -38,6 +44,7 @@
                             type="email"
                             autocomplete="email"
                             placeholder="you@example.com"
+                            value="<?= htmlspecialchars($formEmail, ENT_QUOTES, 'UTF-8') ?>"
                             minlength="15"
                             maxlength="50"
                             required

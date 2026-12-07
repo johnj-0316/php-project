@@ -1,17 +1,20 @@
 <?php
 
 // public/auth/register.php
-// Interacts with ../../src/services/authService.php and
+// Interacts with ../../src/services/registerService.php and
 // ../../src/views/auth/register.view.php.
 
 $projectRoot = dirname(__DIR__, 2);
+$publicRoot = dirname(__DIR__);
+// DON'T DELETE
+
 $pageTitle = 'Sign up | meluvfud';
 $formEmail = '';
 $formError = null;
 
 require_once $projectRoot . '/db/config/database.php';
 require_once $projectRoot . '/src/repositories/userRepository.php';
-require_once $projectRoot . '/src/services/authService.php';
+require_once $projectRoot . '/src/services/registerService.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // read email and password from form
@@ -35,9 +38,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $formError = $exception->getMessage();
     } catch (PDOException $exception) {
         // email collision
+        // code 7: fail to write to db
         $formError = $exception->getCode() === '23505'
             ? 'An account already exists for this email.'
-            : 'Unable to create your account right now.';
+            : 'Unable to create your account right now. Error code: ' . $exception->getCode();
     } catch (Throwable $exception) {
         // umbrella
         $formError = 'Unable to create your account right now.';
