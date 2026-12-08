@@ -50,3 +50,11 @@ function emailJsConfig(): array
 {
     return appConfig()['emailjs'];
 }
+
+function assetUrl(string $publicRoot, string $assetPath): string
+{
+    $filePath = $publicRoot . $assetPath;
+    $version = is_file($filePath) ? (string) filemtime($filePath) : '1';
+
+    return $assetPath . '?v=' . rawurlencode($version);
+}

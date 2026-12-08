@@ -9,10 +9,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?></title>
-    <link rel="stylesheet" href="/assets/css/app.css">
+    <link rel="stylesheet" href="<?= htmlspecialchars(assetUrl($publicRoot, '/assets/css/app.css'), ENT_QUOTES, 'UTF-8') ?>">
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
-    <script src="/assets/js/cart.js" defer></script>
-    <script src="/assets/js/checkout.js" defer></script>
+    <script src="<?= htmlspecialchars(assetUrl($publicRoot, '/assets/js/cart.js'), ENT_QUOTES, 'UTF-8') ?>" defer></script>
+    <script src="<?= htmlspecialchars(assetUrl($publicRoot, '/assets/js/checkout.js'), ENT_QUOTES, 'UTF-8') ?>" defer></script>
 </head>
 <body>
     <?php require $publicRoot . '/components/authenticated-header.php'; ?>
