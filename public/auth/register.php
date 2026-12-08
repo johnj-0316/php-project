@@ -12,24 +12,35 @@ $pageTitle = 'Sign up | meluvfud';
 $formEmail = '';
 $formError = null;
 
-require_once $projectRoot . '/db/config/database.php';
-require_once $projectRoot . '/src/repositories/userRepository.php';
-require_once $projectRoot . '/src/services/registerService.php';
+require_once $projectRoot . '/src/bootstrap.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // read email and password from form
     $formEmail = (string) ($_POST['email'] ?? '');
     $password = (string) ($_POST['password'] ?? '');
 
-    // register user using db connection and credentials
+    // register the user and create their authenticated session
     try {
-        registerUser(
-            databaseConnection(),
+        $session = registerUser(
+            $pdo,
             $formEmail,
             $password
         );
 
-        header('Location: /auth/login.php?registered=1');
+        $isSecure = (
+            ($_SERVER['HTTPS'] ?? '') !== ''
+            && ($_SERVER['HTTPS'] ?? '') !== 'off'
+        ) || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
+
+        setcookie(authConfig()['cookie_name'], $session['token'], [
+            'expires' => $session['expires_timestamp'],
+            'path' => '/',
+            'secure' => $isSecure,
+            'httponly' => true,
+            'samesite' => 'Lax',
+        ]);
+
+        header('Location: /index.php');
         exit;
 
     // error catching

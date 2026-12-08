@@ -6,10 +6,14 @@ function validateEmail(emailInput) {
 
     emailInput.setCustomValidity("");
 
-    if (email.length < 15) {
-        emailInput.setCustomValidity("Email must be at least 15 characters.");
-    } else if (email.length > 50) {
-        emailInput.setCustomValidity("Email must be no more than 50 characters.");
+    if (email.length < emailInput.minLength) {
+        emailInput.setCustomValidity(
+            `Email must be at least ${emailInput.minLength} characters.`
+        );
+    } else if (email.length > emailInput.maxLength) {
+        emailInput.setCustomValidity(
+            `Email must be no more than ${emailInput.maxLength} characters.`
+        );
     } else if (emailInput.validity.typeMismatch) {
         // depends on html, check login and register.php
         emailInput.setCustomValidity("Enter a valid email address.");
@@ -19,8 +23,10 @@ function validateEmail(emailInput) {
 function validatePassword(passwordInput) {
     passwordInput.setCustomValidity("");
 
-    if (passwordInput.value.length < 8) {
-        passwordInput.setCustomValidity("Password must be at least 8 characters.");
+    if (passwordInput.value.length < passwordInput.minLength) {
+        passwordInput.setCustomValidity(
+            `Password must be at least ${passwordInput.minLength} characters.`
+        );
     }
 }
 

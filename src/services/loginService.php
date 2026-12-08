@@ -10,23 +10,42 @@ function normalizeLoginEmail(string $email): string
     return strtolower(trim($email));
 }
 
-function authSessionCookieName(): string
+function createAuthSession(PDO $pdo, int $userId): array
 {
-    return 'meluvfud_session';
+    // use global config for values
+    $config = authConfig();
+    $token = bin2hex(random_bytes($config['session_token_bytes']));
+    $sessionHash = hash('sha256', $token);
+    $expiresTimestamp = time() + $config['session_lifetime_seconds'];
+    $expiresAt = date('Y-m-d H:i:sP', $expiresTimestamp);
+
+    createUserSession(
+        $pdo,
+        $userId,
+        $sessionHash,
+        $expiresAt
+    );
+
+    return [
+        'token' => $token,
+        'expires_timestamp' => $expiresTimestamp,
+    ];
 }
 
 function loginUser(PDO $pdo, string $email, string $password): array
 {
+    $config = authConfig();
     $email = normalizeLoginEmail($email);
     $emailLength = strlen($email);
 
 
     // validators 
+    // keep checks together to prevent error specificity.
     if (
-        $emailLength < 15
-        || $emailLength > 50
+        $emailLength < $config['email_min_length']
+        || $emailLength > $config['email_max_length']
         || filter_var($email, FILTER_VALIDATE_EMAIL) === false
-        || strlen($password) < 8
+        || strlen($password) < $config['password_min_length']
     ) {
         throw new InvalidArgumentException('Invalid email or password.');
     }
@@ -40,23 +59,7 @@ function loginUser(PDO $pdo, string $email, string $password): array
         throw new InvalidArgumentException('Invalid email or password.');
     }
 
-    // session id hashing
-    $token = bin2hex(random_bytes(32));
-    $sessionHash = hash('sha256', $token);
-    $expiresTimestamp = time() + 3600;
-    $expiresAt = date('Y-m-d H:i:sP', $expiresTimestamp);
-
-    createUserSession(
-        $pdo,
-        (int) $user['id'],
-        $sessionHash,
-        $expiresAt
-    );
-
-    return [
-        'token' => $token,
-        'expires_timestamp' => $expiresTimestamp,
-    ];
+    return createAuthSession($pdo, (int) $user['id']);
 }
 
 function getAuthenticatedUser(PDO $pdo, string $token): ?array

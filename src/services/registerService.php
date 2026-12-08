@@ -1,9 +1,9 @@
 <?php
 
 // src/services/registerService.php
-// Provides functions for registration validation, password hashing, and customer
-// account creation.
-// Interacts with userRepository.php and customerRepository.php.
+// Provides functions for registration validation, password hashing, customer
+// account creation, and immediate session creation.
+// Interacts with userRepository.php, loginService.php, and sessionRepository.php.
 
 function normalizeEmail(string $email): string
 {
@@ -14,11 +14,16 @@ function normalizeEmail(string $email): string
 
 function validateRegistrationInput(string $email, string $password): void
 {
+    $config = authConfig();
     $emailLength = strlen($email);
 
-    if ($emailLength < 15 || $emailLength > 50) {
+    if (
+        $emailLength < $config['email_min_length']
+        || $emailLength > $config['email_max_length']
+    ) {
         throw new InvalidArgumentException(
-            'Email must be between 15 and 50 characters.'
+            "Email must be between {$config['email_min_length']} and "
+            . "{$config['email_max_length']} characters."
         );
     }
 
@@ -26,9 +31,9 @@ function validateRegistrationInput(string $email, string $password): void
         throw new InvalidArgumentException('Enter a valid email address.');
     }
 
-    if (strlen($password) < 8) {
+    if (strlen($password) < $config['password_min_length']) {
         throw new InvalidArgumentException(
-            'Password must be at least 8 characters.'
+            "Password must be at least {$config['password_min_length']} characters."
         );
     }
 }
@@ -46,16 +51,33 @@ function hashUserPassword(string $password): string
     return $passwordHash;
 }
 
-function registerUser(PDO $pdo, string $email, string $password): int
+// combine registration and session creation in one transaction
+
+function registerUser(PDO $pdo, string $email, string $password): array
 {
     $email = normalizeEmail($email);
 
     validateRegistrationInput($email, $password);
 
-    return createCustomerUser(
-        $pdo,
-        $email,
-        hashUserPassword($password)
-    );
+    $pdo->beginTransaction();
+
+    try {
+        $userId = createCustomerUser(
+            $pdo,
+            $email,
+            hashUserPassword($password)
+        );
+        $session = createAuthSession($pdo, $userId);
+
+        $pdo->commit();
+
+        return $session;
+    } catch (Throwable $exception) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+
+        throw $exception;
+    }
 }
 

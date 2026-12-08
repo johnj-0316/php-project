@@ -7,14 +7,9 @@
 
 $projectRoot = dirname(__DIR__);
 
-require_once $projectRoot . '/db/config/database.php';
-require_once $projectRoot . '/src/repositories/sessionRepository.php';
-require_once $projectRoot . '/src/repositories/productRepository.php';
-require_once $projectRoot . '/src/services/loginService.php';
-require_once $projectRoot . '/src/services/catalogService.php';
-
-$pdo = databaseConnection();
-$sessionToken = (string) ($_COOKIE[authSessionCookieName()] ?? '');
+require_once $projectRoot . '/src/bootstrap.php';
+// check session id from cookie on each session
+$sessionToken = (string) ($_COOKIE[authConfig()['cookie_name']] ?? '');
 $currentUser = getAuthenticatedUser($pdo, $sessionToken);
 
 if ($currentUser === null) {

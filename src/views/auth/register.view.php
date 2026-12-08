@@ -39,8 +39,8 @@
                             autocomplete="email"
                             placeholder="you@example.com"
                             value="<?= htmlspecialchars($formEmail, ENT_QUOTES, 'UTF-8') ?>"
-                            minlength="15"
-                            maxlength="50"
+                            minlength="<?= authConfig()['email_min_length'] ?>"
+                            maxlength="<?= authConfig()['email_max_length'] ?>"
                             required
                         >
                     </div>
@@ -53,7 +53,7 @@
                             type="password"
                             autocomplete="new-password"
                             placeholder="Enter a password"
-                            minlength="8"
+                            minlength="<?= authConfig()['password_min_length'] ?>"
                             required
                         >
                     </div>

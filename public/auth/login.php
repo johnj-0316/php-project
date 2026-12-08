@@ -7,13 +7,9 @@
 $projectRoot = dirname(__DIR__, 2);
 $publicRoot = dirname(__DIR__);
 
-require_once $projectRoot . '/db/config/database.php';
-require_once $projectRoot . '/src/repositories/userRepository.php';
-require_once $projectRoot . '/src/repositories/sessionRepository.php';
-require_once $projectRoot . '/src/services/loginService.php';
+require_once $projectRoot . '/src/bootstrap.php';
 
 $pageTitle = 'Log in | meluvfud';
-$registrationComplete = ($_GET['registered'] ?? '') === '1';
 $formEmail = '';
 $formError = null;
 
@@ -23,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     try {
         $session = loginUser(
-            databaseConnection(),
+            $pdo,
             $formEmail,
             $password
         );
@@ -32,13 +28,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             && ($_SERVER['HTTPS'] ?? '') !== 'off'
         ) || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
 
-        setcookie(authSessionCookieName(), $session['token'], [
+        setcookie(authConfig()['cookie_name'], $session['token'], [
             'expires' => $session['expires_timestamp'],
             'path' => '/',
             'secure' => $isSecure,
             'httponly' => true,
             'samesite' => 'Lax',
         ]);
+        // secure -> https
+        // httponly -> no js to read cookies
+        // samesite -> must be same domain
 
         header('Location: /index.php');
         exit;
