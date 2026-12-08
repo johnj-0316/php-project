@@ -22,6 +22,13 @@ try {
         throw new RuntimeException('A stocked product is required for the checkout test.');
     }
 
+    $adminEmail = 'checkout-admin-' . bin2hex(random_bytes(5)) . '@example.com';
+    $adminId = createUser($pdo, $adminEmail, password_hash('password', PASSWORD_DEFAULT));
+    $pdo->prepare(
+        "UPDATE users SET role_id = (SELECT id FROM user_roles WHERE name = 'admin')
+         WHERE id = :id"
+    )->execute(['id' => $adminId]);
+
     addCartItem($pdo, $userId, (int) $product['id']);
     addCartItem($pdo, $userId, (int) $product['id']);
     $order = createCheckoutOrder($pdo, $userId, 0.06625);
@@ -37,6 +44,22 @@ try {
         || !isset($order['cost']['subtotal'], $order['cost']['tax'], $order['cost']['total'])
     ) {
         throw new RuntimeException('The EmailJS order payload is invalid.');
+    }
+
+    $adminNotification = null;
+
+    foreach ($order['admin_notifications'] as $notification) {
+        if ($notification['to_email'] === $adminEmail) {
+            $adminNotification = $notification;
+        }
+    }
+
+    if (
+        $adminNotification === null
+        || $adminNotification['customer_email'] !== $email
+        || $adminNotification['order_items'] !== $order['order_items']
+    ) {
+        throw new RuntimeException('The admin EmailJS payload is invalid.');
     }
 
     $statement = $pdo->prepare(

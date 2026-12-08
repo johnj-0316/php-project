@@ -41,8 +41,7 @@
                         <input
                             id="login-email"
                             name="email"
-                            type="text"
-                            inputmode="email"
+                            type="email"
                             autocomplete="email"
                             placeholder="you@example.com"
                             value="<?= htmlspecialchars($formEmail, ENT_QUOTES, 'UTF-8') ?>"

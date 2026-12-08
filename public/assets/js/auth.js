@@ -3,8 +3,6 @@
 
 function validateEmail(emailInput) {
     const email = emailInput.value.trim();
-    const regularEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    const presentationAdminEmail = /^[^\s@]+@meluvfud$/;
 
     emailInput.setCustomValidity("");
 
@@ -16,10 +14,8 @@ function validateEmail(emailInput) {
         emailInput.setCustomValidity(
             `Email must be no more than ${emailInput.maxLength} characters.`
         );
-    } else if (
-        !regularEmail.test(email)
-        && !presentationAdminEmail.test(email)
-    ) {
+    } else if (emailInput.validity.typeMismatch) {
+        // depends on html, check login and register.php
         emailInput.setCustomValidity("Enter a valid email address.");
     }
 }

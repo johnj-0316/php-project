@@ -16,6 +16,19 @@
 <body>
     <?php require $publicRoot . '/components/header.php'; ?>
 
+    <main class="site-main landing">
+        <div class="landing__text">
+            <h1>i'm hungry</h1>
+            <p class="landing__caption">let's look at some food</p>
+        </div>
+
+        <img
+            class="landing__image"
+            src="<?= htmlspecialchars(assetUrl($publicRoot, '/assets/landing.gif'), ENT_QUOTES, 'UTF-8') ?>"
+            alt=""
+        >
+    </main>
+
     <?php require $publicRoot . '/components/footer.php'; ?>
 </body>
 </html>

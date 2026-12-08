@@ -73,6 +73,7 @@
                     data-emailjs-public-key="<?= htmlspecialchars($emailConfig['public_key'], ENT_QUOTES, 'UTF-8') ?>"
                     data-emailjs-service-id="<?= htmlspecialchars($emailConfig['service_id'], ENT_QUOTES, 'UTF-8') ?>"
                     data-emailjs-template-id="<?= htmlspecialchars($emailConfig['template_id'], ENT_QUOTES, 'UTF-8') ?>"
+                    data-emailjs-admin-template-id="<?= htmlspecialchars($emailConfig['admin_template_id'], ENT_QUOTES, 'UTF-8') ?>"
                     <?= $cartItems === [] ? 'disabled' : '' ?>
                 >
                     Place Order

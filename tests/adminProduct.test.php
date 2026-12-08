@@ -12,6 +12,7 @@ try {
     $product = $pdo->query(
         "SELECT id, category_id, name, description, price, stock_quantity, image_url
          FROM products
+         WHERE deleted_at IS NULL
          ORDER BY id
          LIMIT 1"
     )->fetch();

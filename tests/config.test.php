@@ -84,7 +84,7 @@ assertConfigValue(
     'The configured cart quantity debounce must be 2000 milliseconds.'
 );
 assertConfigValue(
-    array_keys($emailConfig) === ['public_key', 'service_id', 'template_id'],
+    array_keys($emailConfig) === ['public_key', 'service_id', 'template_id', 'admin_template_id'],
     'The EmailJS configuration keys are incomplete.'
 );
 
@@ -110,10 +110,6 @@ expectInvalidRegistration(
 
 validateRegistrationInput(
     'valid@example.com',
-    str_repeat('p', $config['password_min_length'])
-);
-validateRegistrationInput(
-    'administrator@meluvfud',
     str_repeat('p', $config['password_min_length'])
 );
 

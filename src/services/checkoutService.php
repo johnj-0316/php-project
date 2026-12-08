@@ -69,10 +69,35 @@ function createCheckoutOrder(PDO $pdo, int $userId, float $taxRate): array
         $taxCents = (int) round($subtotalCents * $taxRate);
         $totalCents = $subtotalCents + $taxCents;
 
+        $adminEmails = findAdminEmails($pdo);
+
         createOrderNotification($pdo, $orderId, $email);
+
+        foreach ($adminEmails as $adminEmail) {
+            createOrderNotification($pdo, $orderId, $adminEmail, 'admin_order');
+        }
+
         clearCustomerCart($pdo, $customerId);
         if ($ownsTransaction) {
             $pdo->commit();
+        }
+
+        $cost = [
+            'subtotal' => number_format($subtotalCents / 100, 2, '.', ''),
+            'tax' => number_format($taxCents / 100, 2, '.', ''),
+            'total' => number_format($totalCents / 100, 2, '.', ''),
+        ];
+        $adminNotifications = [];
+
+        // same keys as the customer email so one EmailJS template can serve both
+        foreach ($adminEmails as $adminEmail) {
+            $adminNotifications[] = [
+                'order_id' => (string) $orderId,
+                'customer_email' => $email,
+                'to_email' => $adminEmail,
+                'order_items' => implode("\n", $notificationItems),
+                'cost' => $cost,
+            ];
         }
 
         return [
@@ -80,11 +105,8 @@ function createCheckoutOrder(PDO $pdo, int $userId, float $taxRate): array
             'customer_email' => $email,
             'to_email' => $email,
             'order_items' => implode("\n", $notificationItems),
-            'cost' => [
-                'subtotal' => number_format($subtotalCents / 100, 2, '.', ''),
-                'tax' => number_format($taxCents / 100, 2, '.', ''),
-                'total' => number_format($totalCents / 100, 2, '.', ''),
-            ],
+            'cost' => $cost,
+            'admin_notifications' => $adminNotifications,
         ];
     } catch (Throwable $exception) {
         if ($ownsTransaction && $pdo->inTransaction()) {

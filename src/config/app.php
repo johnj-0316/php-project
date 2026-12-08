@@ -27,6 +27,8 @@ function appConfig(): array
             'public_key' => (string) (getenv('EMAILJS_PUBLIC_KEY') ?: ''),
             'service_id' => (string) (getenv('EMAILJS_SERVICE_ID') ?: ''),
             'template_id' => (string) (getenv('EMAILJS_TEMPLATE_ID') ?: ''),
+            // optional; admin order emails fall back to template_id when unset
+            'admin_template_id' => (string) (getenv('EMAILJS_ADMIN_TEMPLATE_ID') ?: ''),
         ],
     ];
 }
@@ -49,18 +51,6 @@ function cartConfig(): array
 function emailJsConfig(): array
 {
     return appConfig()['emailjs'];
-}
-
-function isValidAuthEmail(string $email): bool
-{
-    if (str_ends_with($email, '@meluvfud')) {
-        $localPart = substr($email, 0, -strlen('@meluvfud'));
-
-        return $localPart !== ''
-            && !preg_match('/[\s@]/', $localPart);
-    }
-
-    return filter_var($email, FILTER_VALIDATE_EMAIL) !== false;
 }
 
 function assetUrl(string $publicRoot, string $assetPath): string

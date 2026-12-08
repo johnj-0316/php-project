@@ -11,17 +11,10 @@ function createUser(
     string $passwordHash
 ): int {
     $statement = $pdo->prepare(
-        "WITH user_input AS (
-            SELECT CAST(:email AS VARCHAR) AS email,
-                   CAST(:password_hash AS VARCHAR) AS password_hash
-         )
-         INSERT INTO users (role_id, email, password_hash)
-         SELECT user_roles.id, user_input.email, user_input.password_hash
-         FROM user_input
-         JOIN user_roles ON user_roles.name = CASE
-            WHEN user_input.email LIKE '%@meluvfud' THEN 'admin'
-            ELSE 'customer'
-         END
+        "INSERT INTO users (role_id, email, password_hash)
+         SELECT id, :email, :password_hash
+         FROM user_roles
+         WHERE name = 'customer'
          RETURNING id"
     );
 
@@ -33,7 +26,7 @@ function createUser(
     $userId = $statement->fetchColumn();
 
     if ($userId === false) {
-        throw new RuntimeException('The user role has not been configured.');
+        throw new RuntimeException('The customer role has not been configured.');
     }
 
     return (int) $userId;
@@ -55,3 +48,15 @@ function findUserByEmail(PDO $pdo, string $email): ?array
     return $user === false ? null : $user;
 }
 
+// order notifications go to every admin account
+
+function findAdminEmails(PDO $pdo): array
+{
+    return $pdo->query(
+        "SELECT users.email
+         FROM users
+         JOIN user_roles ON user_roles.id = users.role_id
+         WHERE user_roles.name = 'admin'
+         ORDER BY users.id"
+    )->fetchAll(PDO::FETCH_COLUMN);
+}

@@ -37,10 +37,14 @@ function initializeCheckout() {
             }
 
             placedOrder = result.order;
+            const { admin_notifications: adminNotifications = [], ...customerEmail } =
+                placedOrder;
 
             const publicKey = placeOrderButton.dataset.emailjsPublicKey;
             const serviceId = placeOrderButton.dataset.emailjsServiceId;
             const templateId = placeOrderButton.dataset.emailjsTemplateId;
+            const adminTemplateId =
+                placeOrderButton.dataset.emailjsAdminTemplateId || templateId;
 
             if (!publicKey || !serviceId || !templateId || !window.emailjs) {
                 throw new Error(
@@ -51,9 +55,23 @@ function initializeCheckout() {
             await window.emailjs.send(
                 serviceId,
                 templateId,
-                placedOrder,
+                customerEmail,
                 { publicKey }
             );
+
+            // one email per product admin; a failed admin email never blocks the customer
+            const adminResults = await Promise.allSettled(
+                adminNotifications.map((notification) => window.emailjs.send(
+                    serviceId,
+                    adminTemplateId,
+                    notification,
+                    { publicKey }
+                ))
+            );
+
+            adminResults
+                .filter((adminResult) => adminResult.status === "rejected")
+                .forEach((adminResult) => console.error("Admin order email failed", adminResult.reason));
 
             placeOrderButton.textContent = `Order ${placedOrder.order_id} placed`;
             window.setTimeout(() => {

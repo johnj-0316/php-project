@@ -44,7 +44,7 @@ function loginUser(PDO $pdo, string $email, string $password): array
     if (
         $emailLength < $config['email_min_length']
         || $emailLength > $config['email_max_length']
-        || !isValidAuthEmail($email)
+        || filter_var($email, FILTER_VALIDATE_EMAIL) === false
         || strlen($password) < $config['password_min_length']
     ) {
         throw new InvalidArgumentException('Invalid email or password.');

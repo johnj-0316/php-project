@@ -27,7 +27,7 @@ function validateRegistrationInput(string $email, string $password): void
         );
     }
 
-    if (!isValidAuthEmail($email)) {
+    if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
         throw new InvalidArgumentException('Enter a valid email address.');
     }
 

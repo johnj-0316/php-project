@@ -114,17 +114,19 @@ function clearCustomerCart(PDO $pdo, int $customerId): void
 function createOrderNotification(
     PDO $pdo,
     int $orderId,
-    string $recipientEmail
+    string $recipientEmail,
+    string $notificationType = 'order_confirmation'
 ): void {
     $statement = $pdo->prepare(
         "INSERT INTO order_notifications (
             order_id,
             notification_type,
             recipient_email
-         ) VALUES (:order_id, 'order_confirmation', :recipient_email)"
+         ) VALUES (:order_id, :notification_type, :recipient_email)"
     );
     $statement->execute([
         'order_id' => $orderId,
+        'notification_type' => $notificationType,
         'recipient_email' => $recipientEmail,
     ]);
 }
