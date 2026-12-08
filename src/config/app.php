@@ -19,6 +19,10 @@ function appConfig(): array
             'search_debounce_ms' => 750,
             'search_max_length' => 100,
         ],
+        'cart' => [
+            'tax_rate' => 0.06625,
+            'quantity_debounce_ms' => 2000,
+        ],
     ];
 }
 
@@ -30,4 +34,9 @@ function authConfig(): array
 function menuConfig(): array
 {
     return appConfig()['menu'];
+}
+
+function cartConfig(): array
+{
+    return appConfig()['cart'];
 }

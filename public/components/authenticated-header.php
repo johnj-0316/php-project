@@ -10,7 +10,9 @@
 
         <div class="site-nav__actions">
             <a class="site-nav__link" href="/views/logic/menu.php">Menu</a>
-            <a class="site-nav__link" href="/views/logic/cart.php">Cart</a>
+            <a class="site-nav__link" href="/views/logic/cart.php">
+                Cart
+            </a>
             <a class="site-nav__link" href="#">My Orders</a>
             <a class="site-nav__link" href="#">
                 <?= htmlspecialchars($currentUser['email'], ENT_QUOTES, 'UTF-8') ?>

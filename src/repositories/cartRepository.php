@@ -42,6 +42,7 @@ function findCartItemsByUser(PDO $pdo, int $userId): array
             products.id AS product_id,
             products.name,
             products.price,
+            products.stock_quantity,
             products.image_url,
             categories.name AS category_name,
             cart_items.quantity
@@ -68,4 +69,61 @@ function findCartProductIdsByUser(PDO $pdo, int $userId): array
     $statement->execute(['user_id' => $userId]);
 
     return array_map('intval', $statement->fetchAll(PDO::FETCH_COLUMN));
+}
+
+function findCartItemForUpdate(PDO $pdo, int $userId, int $productId): ?array
+{
+    $statement = $pdo->prepare(
+        "SELECT cart_items.quantity, products.stock_quantity
+         FROM cart_items
+         JOIN customers ON customers.id = cart_items.customer_id
+         JOIN products ON products.id = cart_items.product_id
+         WHERE customers.user_id = :user_id
+           AND cart_items.product_id = :product_id
+         FOR UPDATE OF cart_items"
+    );
+    $statement->execute([
+        'user_id' => $userId,
+        'product_id' => $productId,
+    ]);
+
+    $item = $statement->fetch();
+
+    return $item === false ? null : $item;
+}
+
+function updateCartItemQuantity(
+    PDO $pdo,
+    int $userId,
+    int $productId,
+    int $quantity
+): void {
+    $statement = $pdo->prepare(
+        "UPDATE cart_items
+         SET quantity = :quantity
+         WHERE customer_id = (
+             SELECT id FROM customers WHERE user_id = :user_id
+         )
+           AND product_id = :product_id"
+    );
+    $statement->execute([
+        'quantity' => $quantity,
+        'user_id' => $userId,
+        'product_id' => $productId,
+    ]);
+}
+
+function deleteCartItem(PDO $pdo, int $userId, int $productId): void
+{
+    $statement = $pdo->prepare(
+        "DELETE FROM cart_items
+         WHERE customer_id = (
+             SELECT id FROM customers WHERE user_id = :user_id
+         )
+           AND product_id = :product_id"
+    );
+    $statement->execute([
+        'user_id' => $userId,
+        'product_id' => $productId,
+    ]);
 }

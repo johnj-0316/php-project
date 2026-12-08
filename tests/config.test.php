@@ -34,6 +34,7 @@ function expectInvalidRegistration(
 
 $config = authConfig();
 $menuConfig = menuConfig();
+$cartConfig = cartConfig();
 
 assertConfigValue(
     $config['cookie_name'] === 'meluvfud_session',
@@ -71,6 +72,15 @@ assertConfigValue(
 assertConfigValue(
     $menuConfig['search_max_length'] === 100,
     'The configured menu search length must be 100 characters.'
+);
+assertConfigValue(
+    is_float($cartConfig['tax_rate'])
+        && $cartConfig['tax_rate'] >= 0,
+    'The configured cart tax rate must be a nonnegative decimal.'
+);
+assertConfigValue(
+    $cartConfig['quantity_debounce_ms'] === 2000,
+    'The configured cart quantity debounce must be 2000 milliseconds.'
 );
 
 $emailRangeMessage = "Email must be between {$config['email_min_length']} and "
