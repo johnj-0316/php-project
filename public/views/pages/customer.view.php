@@ -12,7 +12,7 @@
     <?php require $publicRoot . '/components/authenticated-header.php'; ?>
 
     <main class="site-main customer-page">
-        <a class="cart-to-menu" href="/views/logic/menu.php">Back to menu</a>
+        <a class="cart-to-menu" href="/views/logic/menu.php"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i><span>Back to menu</span></a>
 
         <form class="customer-form" action="" method="post">
             <fieldset>

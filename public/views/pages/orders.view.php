@@ -13,7 +13,7 @@
 
     <main class="site-main orders-page">
         <div class="orders-page__heading">
-            <a class="cart-to-menu" href="/views/logic/menu.php">Back to menu</a>
+            <a class="cart-to-menu" href="/views/logic/menu.php"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i><span>Back to menu</span></a>
         </div>
 
         <?php if ($orders === []): ?>

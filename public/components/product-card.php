@@ -3,6 +3,7 @@
 $isInCart = in_array((int) $product['id'], $cartProductIds, true);
 $cartQuantity = $cartQuantities[(int) $product['id']] ?? 0;
 ?>
+
 <article
     class="product-card"
     data-product-id="<?= (int) $product['id'] ?>"

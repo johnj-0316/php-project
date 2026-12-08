@@ -15,7 +15,7 @@
     <?php require $publicRoot . '/components/authenticated-header.php'; ?>
 
     <main class="site-main cart-page">
-        <a class="cart-to-menu" href="/views/logic/menu.php">Back to menu</a>
+        <a class="cart-to-menu" href="/views/logic/menu.php"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i><span>Back to menu</span></a>
 
         <div class="cart-layout">
             <section class="cart-list" data-debounce-ms="<?= cartConfig()['quantity_debounce_ms'] ?>">

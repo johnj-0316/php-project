@@ -21,6 +21,7 @@
     --color-border: #d8d8d2;
     --color-button: #2c2c29;
     --color-button-text: #fdfdfb;
+    --color-button-hover: #55554f;
     --color-danger: #c62828;
 
     --space: 0.75rem;
@@ -290,10 +291,22 @@ input[type="submit"]:focus-visible {
 }
 
 .menu-search {
+    position: relative;
     display: flex;
     align-items: center;
     gap: var(--space);
     width: 22rem;
+}
+
+.menu-search__icon {
+    position: absolute;
+    left: var(--space);
+    color: var(--color-text-muted);
+    pointer-events: none;
+}
+
+.menu-search .menu-search__icon ~ input {
+    padding-left: 2.5rem;
 }
 
 .menu-search label {
@@ -456,6 +469,19 @@ input[type="submit"]:focus-visible {
 .product-card__add {
     width: 100%;
     margin-top: auto;
+}
+
+/* lighter background on hover for the add and sort-direction buttons */
+
+.product-card__add,
+.menu-sort-direction {
+    transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.product-card__add:hover:not(:disabled),
+.menu-sort-direction:hover {
+    border-color: var(--color-button-hover);
+    background: var(--color-button-hover);
 }
 
 .product-card__quantity-control {
@@ -634,9 +660,16 @@ input[type="submit"]:focus-visible {
 }
 
 .cart-to-menu {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--space) / 1.5);
     padding-bottom: var(--space-2);
     font-size: var(--font-size-item-heading);
+    text-decoration: none;
+}
+
+.cart-to-menu span {
+    text-decoration: underline;
 }
 
 .cart-layout {

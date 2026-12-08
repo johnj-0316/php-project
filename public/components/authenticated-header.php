@@ -10,6 +10,7 @@
         </a>
 
         <?php $isAdmin = ($currentUser['role'] ?? '') === 'admin'; ?>
+        
         <div class="site-nav__actions">
             <?php if ($isAdmin): ?>
                 <a class="site-nav__link" href="/views/logic/admin/products.php">Products</a>

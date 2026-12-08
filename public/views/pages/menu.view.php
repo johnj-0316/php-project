@@ -75,6 +75,7 @@
             <div class="menu-right">
                 <div class="menu-toolbar">
                     <form class="menu-search" action="" method="get">
+                        <i class="fa-solid fa-magnifying-glass menu-search__icon" aria-hidden="true"></i>
                         <input
                             id="menu-search"
                             name="search"

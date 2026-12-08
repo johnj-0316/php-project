@@ -10,6 +10,7 @@ $price = htmlspecialchars((string) $product['price'], ENT_QUOTES, 'UTF-8');
 $imageUrl = htmlspecialchars((string) $product['image_url'], ENT_QUOTES, 'UTF-8');
 $fieldId = "product-{$productId}";
 ?>
+
 <article class="admin-product" data-product-id="<?= $productId ?>">
     <div class="admin-product__row">
         <img class="admin-product__image" src="<?= $imageUrl ?>" alt="<?= $name ?>">
