@@ -1,8 +1,5 @@
 <?php
 
-// src/config/app.php
-// Stores application-wide settings used by authentication services and views.
-
 function appConfig(): array
 {
     return [

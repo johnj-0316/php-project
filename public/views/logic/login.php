@@ -1,9 +1,5 @@
 <?php
 
-// public/views/logic/login.php
-// Interacts with ../../../src/services/loginService.php,
-// ../pages/login.view.php, and admin/index.php.
-
 $projectRoot = dirname(__DIR__, 3);
 $publicRoot = dirname(__DIR__, 2);
 
@@ -26,26 +22,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $password = (string) ($_POST['password'] ?? '');
 
     try {
-        $session = loginUser(
-            $pdo,
-            $formEmail,
-            $password
-        );
-        $isSecure = (
-            ($_SERVER['HTTPS'] ?? '') !== ''
-            && ($_SERVER['HTTPS'] ?? '') !== 'off'
-        ) || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
-
-        setcookie(authConfig()['cookie_name'], $session['token'], [
-            'expires' => $session['expires_timestamp'],
-            'path' => '/',
-            'secure' => $isSecure,
-            'httponly' => true,
-            'samesite' => 'Lax',
-        ]);
-        // secure -> https
-        // httponly -> no js to read cookies
-        // samesite -> must be same domain
+        $session = loginUser($pdo, $formEmail, $password);
+        setSessionCookie($session['token'], $session['expires_timestamp']);
 
         header('Location: /views/logic/menu.php');
         exit;

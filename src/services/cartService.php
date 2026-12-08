@@ -1,9 +1,5 @@
 <?php
 
-// src/services/cartService.php
-// Coordinates authenticated cart writes and cart-page reads.
-// Interacts with cartRepository.php.
-
 function addProductToCart(PDO $pdo, int $userId, int $productId): int
 {
     if ($productId < 1) {

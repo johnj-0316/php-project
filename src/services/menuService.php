@@ -1,10 +1,5 @@
 <?php
 
-// src/services/menuService.php
-// Coordinates product browsing, category filtering, availability filters, price
-// sorting, and storefront text search.
-// Interacts with productRepository.php.
-
 function cleanMenuSearch(string $search): string
 {
     $search = preg_replace('/[\x00-\x1F\x7F]/u', ' ', $search) ?? '';

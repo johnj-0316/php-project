@@ -1,9 +1,5 @@
 <?php
 
-// src/repositories/customerRepository.php
-// Reads and writes customer billing addresses in PostgreSQL.
-// Interacts with customer.php and the customers/customer_addresses tables.
-
 function findCustomerAddressByUser(PDO $pdo, int $userId): ?array
 {
     $statement = $pdo->prepare(

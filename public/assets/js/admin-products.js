@@ -1,6 +1,3 @@
-// Handles inline stock and product-detail updates on the admin products page.
-// Interacts with admin-product-row.php and admin/products.php.
-
 function initializeAdminProducts() {
     const list = document.querySelector(".admin-products__list");
 

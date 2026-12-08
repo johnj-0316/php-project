@@ -1,8 +1,5 @@
 <?php
 
-// tests/checkoutService.test.php
-// Verifies checkout persistence inside a transaction that is always rolled back.
-
 require dirname(__DIR__) . '/src/bootstrap.php';
 
 $pdo->beginTransaction();

@@ -1,8 +1,3 @@
-<?php
-
-// public/components/order-card.php
-// Renders one customer order supplied by orders.php and used by orders.view.php.
-?>
 <article class="order-card">
     <div class="order-card__heading">
         <h2>#<?= $order['id'] ?></h2>

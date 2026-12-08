@@ -1,6 +1,3 @@
-// Places the current cart order, then sends its confirmation through EmailJS.
-// Interacts with checkout.php, cartPage.js, and the external EmailJS browser SDK.
-
 function initializeCheckout() {
     const placeOrderButton = document.querySelector(".cart-summary__place-order");
 
@@ -52,14 +49,8 @@ function initializeCheckout() {
                 );
             }
 
-            await window.emailjs.send(
-                serviceId,
-                templateId,
-                customerEmail,
-                { publicKey }
-            );
-
-            // one email per product admin; a failed admin email never blocks the customer
+            // admins first, one email per admin account; a failed admin email
+            // is logged and never stops the customer email
             const adminResults = await Promise.allSettled(
                 adminNotifications.map((notification) => window.emailjs.send(
                     serviceId,
@@ -72,6 +63,13 @@ function initializeCheckout() {
             adminResults
                 .filter((adminResult) => adminResult.status === "rejected")
                 .forEach((adminResult) => console.error("Admin order email failed", adminResult.reason));
+
+            await window.emailjs.send(
+                serviceId,
+                templateId,
+                customerEmail,
+                { publicKey }
+            );
 
             placeOrderButton.textContent = `Order ${placedOrder.order_id} placed`;
             window.setTimeout(() => {

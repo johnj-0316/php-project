@@ -1,6 +1,3 @@
-// Handles optimistic cart-page quantities, totals, and debounced persistence.
-// Interacts with cart.php, cart-item.php, cart.view.php, and checkout.js.
-
 const CART_PAGE_DEBOUNCE_MS = 2000;
 
 function updateCheckoutSummary(summary) {

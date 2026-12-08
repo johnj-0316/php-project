@@ -1,9 +1,5 @@
 <?php
 
-// src/repositories/cartRepository.php
-// Persists customer cart quantities and reads cart products from PostgreSQL.
-// Interacts with cartService.php, customers, products, and cart_items.
-
 function addCartItem(PDO $pdo, int $userId, int $productId): int
 {
     $statement = $pdo->prepare(

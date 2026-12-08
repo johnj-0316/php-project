@@ -1,9 +1,3 @@
-<?php
-
-// public/views/pages/menu.view.php
-// Renders the customer menu prepared by ../logic/menu.php and shared public components.
-// Admin product management lives in admin/products.view.php.
-?>
 <!DOCTYPE html>
 <html lang="en">
 <head>

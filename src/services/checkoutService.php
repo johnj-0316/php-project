@@ -1,11 +1,5 @@
 <?php
 
-// src/services/checkoutService.php
-// Validates carts, recalculates totals, verifies stock, and creates orders with
-// inventory updates in one transaction.
-// Interacts with productRepository.php, customerRepository.php, and
-// orderRepository.php.
-
 function createCheckoutOrder(PDO $pdo, int $userId, float $taxRate): array
 {
     if ($userId < 1 || $taxRate < 0) {
@@ -78,6 +72,7 @@ function createCheckoutOrder(PDO $pdo, int $userId, float $taxRate): array
         }
 
         clearCustomerCart($pdo, $customerId);
+
         if ($ownsTransaction) {
             $pdo->commit();
         }

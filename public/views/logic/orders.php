@@ -1,10 +1,5 @@
 <?php
 
-// public/views/logic/orders.php
-// Loads the authenticated customer's nine most recent orders and renders
-// ../pages/orders.view.php.
-// Interacts with orderRepository.php and authenticated-header.php.
-
 $projectRoot = dirname(__DIR__, 3);
 $publicRoot = dirname(__DIR__, 2);
 

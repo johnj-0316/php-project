@@ -1,8 +1,3 @@
-<?php
-
-// public/components/cart-item.php
-// Interacts with ../views/logic/cart.php and ../assets/js/cartPage.js.
-?>
 <article
     class="cart-item"
     data-product-id="<?= (int) $cartItem['product_id'] ?>"

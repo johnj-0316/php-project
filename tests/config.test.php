@@ -1,8 +1,5 @@
 <?php
 
-// tests/config.test.php
-// Verifies authentication configuration values and their validation integration.
-
 require dirname(__DIR__) . '/src/config/app.php';
 require dirname(__DIR__) . '/src/services/registerService.php';
 

@@ -1,9 +1,5 @@
 <?php
 
-// public/views/logic/menu.php
-// Prepares the menu page and renders pages/menu.view.php.
-// Interacts with ../../../src/bootstrap.php and ../pages/menu.view.php.
-
 $projectRoot = dirname(__DIR__, 3);
 $publicRoot = dirname(__DIR__, 2);
 
@@ -43,7 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $quantity = addProductToCart(
             $pdo,
             (int) $currentUser['id'],
-            $productId === false || $productId === null ? 0 : $productId
+            (int) $productId
         );
 
         echo json_encode(['success' => true, 'quantity' => $quantity]);
@@ -69,7 +65,7 @@ $requestedPage = filter_input(INPUT_GET, 'page', FILTER_VALIDATE_INT);
 $search = cleanMenuSearch((string) ($_GET['search'] ?? ''));
 $menuPage = getMenuPage(
     $pdo,
-    $requestedPage === false || $requestedPage === null ? 1 : $requestedPage,
+    (int) ($requestedPage ?: 1),
     $search
 );
 $products = $menuPage['products'];

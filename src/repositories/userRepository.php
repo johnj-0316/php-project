@@ -1,10 +1,5 @@
 <?php
 
-// src/repositories/userRepository.php
-// Provides functions that persist user credentials and role assignments in
-// PostgreSQL.
-// Interacts with db/config/database.php, registerService.php, and loginService.php.
-
 function createUser(
     PDO $pdo,
     string $email,

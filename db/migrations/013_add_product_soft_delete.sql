@@ -1,7 +1,3 @@
--- Products are soft deleted so past order_items keep their product name and image.
--- Setting deleted_at removes the product from every cart, mirroring the
--- ON DELETE CASCADE on cart_items.product_id for hard deletes.
-
 ALTER TABLE products
 ADD COLUMN deleted_at TIMESTAMPTZ;
 

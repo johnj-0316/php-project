@@ -1,8 +1,3 @@
-<?php
-
-// public/views/pages/register.view.php
-// Renders values prepared by ../logic/register.php and includes shared public components.
-?>
 <!DOCTYPE html>
 <html lang="en">
 <head>

@@ -1,10 +1,5 @@
 <?php
 
-// public/views/logic/checkout.php
-// Accepts authenticated order-placement requests and returns the completed order
-// payload used by EmailJS.
-// Interacts with ../../../src/services/checkoutService.php and checkout.js.
-
 header('Content-Type: application/json');
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {

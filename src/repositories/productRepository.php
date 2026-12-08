@@ -1,11 +1,5 @@
 <?php
 
-// src/repositories/productRepository.php
-// This functional module will query products and categories, perform menu
-// search/filter/sort queries, and update inventory in PostgreSQL.
-// Interacts with db/config/database.php, menuService.php, and
-// checkoutService.php.
-
 function productSearchPattern(string $search): string
 {
     $escapedSearch = str_replace(
@@ -17,15 +11,33 @@ function productSearchPattern(string $search): string
     return '%' . $escapedSearch . '%';
 }
 
+// empty when there is no search; otherwise an AND clause for bindProductSearch()
+function productSearchCondition(string $search): string
+{
+    if ($search === '') {
+        return '';
+    }
+
+    return " AND (
+        products.name ILIKE :name_search ESCAPE E'\\\\'
+        OR products.description ILIKE :description_search ESCAPE E'\\\\'
+    )";
+}
+
+function bindProductSearch(PDOStatement $statement, string $search): void
+{
+    if ($search === '') {
+        return;
+    }
+
+    $pattern = productSearchPattern($search);
+    $statement->bindValue('name_search', $pattern);
+    $statement->bindValue('description_search', $pattern);
+}
+
 function countAvailableProducts(PDO $pdo, string $search = ''): int
 {
-    $searchCondition = $search === ''
-        ? ''
-        : " AND (
-                products.name ILIKE :name_search ESCAPE E'\\\\'
-                OR products.description ILIKE :description_search ESCAPE E'\\\\'
-            )";
-
+    $searchCondition = productSearchCondition($search);
     $statement = $pdo->prepare(
         "SELECT COUNT(*)
          FROM products
@@ -33,11 +45,7 @@ function countAvailableProducts(PDO $pdo, string $search = ''): int
            AND products.stock_quantity > 0{$searchCondition}"
     );
 
-    if ($search !== '') {
-        $pattern = productSearchPattern($search);
-        $statement->bindValue('name_search', $pattern);
-        $statement->bindValue('description_search', $pattern);
-    }
+    bindProductSearch($statement, $search);
 
     $statement->execute();
 
@@ -49,14 +57,8 @@ function findAvailableProducts(
     int $limit,
     int $offset,
     string $search = ''
-): array
-{
-    $searchCondition = $search === ''
-        ? ''
-        : " AND (
-                products.name ILIKE :name_search ESCAPE E'\\\\'
-                OR products.description ILIKE :description_search ESCAPE E'\\\\'
-            )";
+): array {
+    $searchCondition = productSearchCondition($search);
     $statement = $pdo->prepare(
         "SELECT
             products.id,
@@ -77,11 +79,7 @@ function findAvailableProducts(
          OFFSET :offset"
     );
 
-    if ($search !== '') {
-        $pattern = productSearchPattern($search);
-        $statement->bindValue('name_search', $pattern);
-        $statement->bindValue('description_search', $pattern);
-    }
+    bindProductSearch($statement, $search);
 
     $statement->bindValue('limit', $limit, PDO::PARAM_INT);
     $statement->bindValue('offset', $offset, PDO::PARAM_INT);
@@ -92,23 +90,14 @@ function findAvailableProducts(
 
 function countAdminProducts(PDO $pdo, string $search = ''): int
 {
-    $searchCondition = $search === ''
-        ? ''
-        : " AND (
-                products.name ILIKE :name_search ESCAPE E'\\\\'
-                OR products.description ILIKE :description_search ESCAPE E'\\\\'
-            )";
+    $searchCondition = productSearchCondition($search);
     $statement = $pdo->prepare(
         "SELECT COUNT(*)
          FROM products
          WHERE products.deleted_at IS NULL{$searchCondition}"
     );
 
-    if ($search !== '') {
-        $pattern = productSearchPattern($search);
-        $statement->bindValue('name_search', $pattern);
-        $statement->bindValue('description_search', $pattern);
-    }
+    bindProductSearch($statement, $search);
 
     $statement->execute();
 
@@ -121,12 +110,7 @@ function findAdminProducts(
     int $offset,
     string $search = ''
 ): array {
-    $searchCondition = $search === ''
-        ? ''
-        : " AND (
-                products.name ILIKE :name_search ESCAPE E'\\\\'
-                OR products.description ILIKE :description_search ESCAPE E'\\\\'
-            )";
+    $searchCondition = productSearchCondition($search);
     $statement = $pdo->prepare(
         "SELECT
             products.id,
@@ -145,11 +129,7 @@ function findAdminProducts(
          OFFSET :offset"
     );
 
-    if ($search !== '') {
-        $pattern = productSearchPattern($search);
-        $statement->bindValue('name_search', $pattern);
-        $statement->bindValue('description_search', $pattern);
-    }
+    bindProductSearch($statement, $search);
 
     $statement->bindValue('limit', $limit, PDO::PARAM_INT);
     $statement->bindValue('offset', $offset, PDO::PARAM_INT);

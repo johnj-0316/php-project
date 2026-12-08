@@ -1,9 +1,5 @@
 <?php
 
-// tests/adminProduct.test.php
-// Verifies admin product listing, stock adjustment, and detail updates in a
-// transaction that is always rolled back.
-
 require dirname(__DIR__) . '/src/bootstrap.php';
 
 $pdo->beginTransaction();

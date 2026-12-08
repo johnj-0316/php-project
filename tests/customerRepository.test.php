@@ -1,8 +1,5 @@
 <?php
 
-// tests/customerRepository.test.php
-// Verifies customer billing-address creation and updates in a rolled-back transaction.
-
 require dirname(__DIR__) . '/src/bootstrap.php';
 
 $pdo->beginTransaction();

@@ -1,9 +1,5 @@
 <?php
 
-// public/views/logic/cart.php
-// Prepares the cart page and renders ../pages/cart.view.php.
-// Interacts with ../../components/cart-item.php and ../../assets/js/cartPage.js.
-
 $projectRoot = dirname(__DIR__, 3);
 $publicRoot = dirname(__DIR__, 2);
 
@@ -36,8 +32,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $cartUpdate = setCartItemQuantity(
             $pdo,
             (int) $currentUser['id'],
-            $productId === false || $productId === null ? 0 : $productId,
-            $quantity === false || $quantity === null ? -1 : $quantity
+            (int) $productId,
+            is_int($quantity) ? $quantity : -1
         );
         $updatedCartItems = getUserCartItems($pdo, (int) $currentUser['id']);
         $updatedCheckout = buildCartCheckout(

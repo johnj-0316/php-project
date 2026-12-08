@@ -1,10 +1,3 @@
-<?php
-
-// public/components/authenticated-header.php
-// Renders navigation for a signed-in user prepared by a page controller.
-// Admins see a Products link instead of the menu, cart, and order links.
-// Interacts with ../views/logic/cart.php, orders.php, and the future profile page.
-?>
 <header class="site-header">
     <nav class="site-nav">
         <a class="site-logo" href="/">

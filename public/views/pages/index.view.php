@@ -1,8 +1,3 @@
-<?php
-
-// public/views/pages/index.view.php
-// Renders the landing page prepared by public/index.php with shared components.
-?>
 <!DOCTYPE html>
 <html lang="en">
 <head>

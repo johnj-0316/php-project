@@ -1,10 +1,5 @@
 <?php
 
-// public/components/admin-product-row.php
-// Renders one editable product row on admin/products.view.php.
-// Expects $product and $categories from ../views/logic/admin/products.php.
-// Interacts with ../assets/js/admin-products.js.
-
 // escape everything once so the markup below stays short
 $productId = (int) $product['id'];
 $categoryId = (int) $product['category_id'];

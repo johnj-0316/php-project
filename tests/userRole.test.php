@@ -1,9 +1,5 @@
 <?php
 
-// tests/userRole.test.php
-// Verifies new registrations become customers with a storefront customer profile.
-// Admins are promoted directly in the database, never through registration.
-
 require dirname(__DIR__) . '/src/bootstrap.php';
 
 $pdo->beginTransaction();

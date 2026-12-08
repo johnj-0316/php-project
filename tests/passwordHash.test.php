@@ -1,8 +1,5 @@
 <?php
 
-// tests/passwordHash.test.php
-// Tests password hashing functions from src/services/registerService.php.
-
 require dirname(__DIR__) . '/src/config/app.php';
 require dirname(__DIR__) . '/src/services/registerService.php';
 

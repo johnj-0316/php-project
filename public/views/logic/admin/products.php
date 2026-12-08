@@ -1,10 +1,5 @@
 <?php
 
-// public/views/logic/admin/products.php
-// GET: prepares the admin product list and renders ../../pages/admin/products.view.php.
-// POST: accepts authenticated admin product stock and detail updates as JSON.
-// Interacts with menuService.php, productRepository.php, and admin-products.js.
-
 $projectRoot = dirname(__DIR__, 4);
 $publicRoot = dirname(__DIR__, 3);
 
@@ -46,7 +41,7 @@ if (!$isPost) {
     $requestedPage = filter_input(INPUT_GET, 'page', FILTER_VALIDATE_INT);
     $menuPage = getAdminMenuPage(
         $pdo,
-        $requestedPage === false || $requestedPage === null ? 1 : $requestedPage,
+        (int) ($requestedPage ?: 1),
         (string) ($_GET['search'] ?? '')
     );
     $categories = findActiveCategories($pdo);

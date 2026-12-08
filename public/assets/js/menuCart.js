@@ -1,6 +1,3 @@
-// Handles add-to-cart and optimistic quantity controls on the menu page.
-// Interacts with menu.php, cart.php, product-card.php, and catalog.js.
-
 const MENU_CART_DEBOUNCE_MS = 2000;
 
 function refreshMenuFilters() {

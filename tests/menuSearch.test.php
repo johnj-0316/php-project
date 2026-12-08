@@ -1,8 +1,5 @@
 <?php
 
-// tests/menuSearch.test.php
-// Verifies server-side menu search normalization and SQL wildcard escaping.
-
 require dirname(__DIR__) . '/src/config/app.php';
 require dirname(__DIR__) . '/src/repositories/productRepository.php';
 require dirname(__DIR__) . '/src/services/menuService.php';

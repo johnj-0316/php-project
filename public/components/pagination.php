@@ -1,9 +1,3 @@
-<?php
-
-// public/components/pagination.php
-// Renders page links from the $pagination array prepared by a page controller.
-// Used by views/pages/menu.view.php and views/pages/admin/products.view.php.
-?>
 <?php if ($pagination['is_visible']): ?>
     <div class="pagination">
         <?php if ($pagination['previous_url'] !== null): ?>

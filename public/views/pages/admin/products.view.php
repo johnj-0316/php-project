@@ -1,9 +1,3 @@
-<?php
-
-// public/views/pages/admin/products.view.php
-// Renders product data prepared by ../../logic/admin/products.php.
-// Interacts with components/admin-product-row.php and assets/js/admin-products.js.
-?>
 <!DOCTYPE html>
 <html lang="en">
 <head>

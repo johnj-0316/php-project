@@ -1,16 +1,9 @@
 <?php
 
-// src/services/registerService.php
-// Provides functions for registration validation, password hashing, customer
-// account creation, and immediate session creation.
-// Interacts with userRepository.php, loginService.php, and sessionRepository.php.
-
 function normalizeEmail(string $email): string
 {
     return strtolower(trim($email));
 }
-
-// validators
 
 function validateRegistrationInput(string $email, string $password): void
 {
@@ -38,8 +31,6 @@ function validateRegistrationInput(string $email, string $password): void
     }
 }
 
-// hash function
-
 function hashUserPassword(string $password): string
 {
     $passwordHash = password_hash($password, PASSWORD_DEFAULT);
@@ -51,8 +42,7 @@ function hashUserPassword(string $password): string
     return $passwordHash;
 }
 
-// combine registration and session creation in one transaction
-
+// registration and session creation share one transaction
 function registerUser(PDO $pdo, string $email, string $password): array
 {
     $email = normalizeEmail($email);

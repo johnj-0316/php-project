@@ -1,8 +1,3 @@
-<?php
-
-// public/views/pages/login.view.php
-// Renders values prepared by ../logic/login.php and includes shared public components.
-?>
 <!DOCTYPE html>
 <html lang="en">
 <head>

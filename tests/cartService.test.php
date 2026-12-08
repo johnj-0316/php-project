@@ -1,8 +1,5 @@
 <?php
 
-// tests/cartService.test.php
-// Verifies cent-based cart line, tax, and total calculations.
-
 require dirname(__DIR__) . '/src/services/cartService.php';
 
 $checkout = buildCartCheckout([

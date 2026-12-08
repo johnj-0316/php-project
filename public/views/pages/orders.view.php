@@ -1,8 +1,3 @@
-<?php
-
-// public/views/pages/orders.view.php
-// Renders order cards prepared by ../logic/orders.php.
-?>
 <!DOCTYPE html>
 <html lang="en">
 <head>

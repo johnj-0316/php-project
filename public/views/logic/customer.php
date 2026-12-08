@@ -1,10 +1,5 @@
 <?php
 
-// public/views/logic/customer.php
-// Loads and updates the authenticated customer's billing address, then renders
-// ../pages/customer.view.php.
-// Interacts with customerRepository.php and authenticated-header.php.
-
 $projectRoot = dirname(__DIR__, 3);
 $publicRoot = dirname(__DIR__, 2);
 

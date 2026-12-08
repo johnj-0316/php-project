@@ -1,6 +1,3 @@
-// public/assets/js/auth.js
-// Interacts with public/views/logic/login.php and public/views/logic/register.php.
-
 function validateEmail(emailInput) {
     const email = emailInput.value.trim();
 

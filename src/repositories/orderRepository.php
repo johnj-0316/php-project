@@ -1,10 +1,5 @@
 <?php
 
-// src/repositories/orderRepository.php
-// Persists orders, order items, stock changes, notification records, and cart
-// cleanup in PostgreSQL.
-// Interacts with db/config/database.php and checkoutService.php.
-
 function findCheckoutCartForUpdate(PDO $pdo, int $userId): array
 {
     $statement = $pdo->prepare(
