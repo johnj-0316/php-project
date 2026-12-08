@@ -14,6 +14,40 @@ require_once $projectRoot . '/src/bootstrap.php';
 $sessionToken = (string) ($_COOKIE[authConfig()['cookie_name']] ?? '');
 $currentUser = getAuthenticatedUser($pdo, $sessionToken);
 
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    header('Content-Type: application/json');
+
+    if ($currentUser === null) {
+        http_response_code(401);
+        echo json_encode(['success' => false, 'requires_login' => true]);
+        exit;
+    }
+
+    $productId = filter_input(INPUT_POST, 'product_id', FILTER_VALIDATE_INT);
+
+    try {
+        $quantity = addProductToCart(
+            $pdo,
+            (int) $currentUser['id'],
+            $productId === false || $productId === null ? 0 : $productId
+        );
+
+        echo json_encode(['success' => true, 'quantity' => $quantity]);
+    } catch (InvalidArgumentException $exception) {
+        http_response_code(422);
+        echo json_encode(['success' => false, 'message' => $exception->getMessage()]);
+    } catch (Throwable $exception) {
+        http_response_code(500);
+        echo json_encode(['success' => false, 'message' => 'Unable to update the cart.']);
+    }
+
+    exit;
+}
+
+$cartProductIds = $currentUser === null
+    ? []
+    : getUserCartProductIds($pdo, (int) $currentUser['id']);
+
 // pagination variables
 
 $requestedPage = filter_input(INPUT_GET, 'page', FILTER_VALIDATE_INT);

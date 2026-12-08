@@ -11,6 +11,7 @@
     <title><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?></title>
     <link rel="stylesheet" href="/assets/css/app.css">
     <script src="/assets/js/catalog.js" defer></script>
+    <script src="/assets/js/cart.js" defer></script>
 </head>
 <body>
     <?php if ($currentUser !== null): ?>
