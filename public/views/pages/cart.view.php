@@ -10,7 +10,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?></title>
     <link rel="stylesheet" href="/assets/css/app.css">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
     <script src="/assets/js/cart.js" defer></script>
+    <script src="/assets/js/checkout.js" defer></script>
 </head>
 <body>
     <?php require $publicRoot . '/components/authenticated-header.php'; ?>
@@ -59,7 +61,15 @@
                         </div>
                     </dl>
                 </section>
-                <button class="cart-summary__box cart-summary__place-order" type="button">
+                <?php $emailConfig = emailJsConfig(); ?>
+                <button
+                    class="cart-summary__box cart-summary__place-order"
+                    type="button"
+                    data-emailjs-public-key="<?= htmlspecialchars($emailConfig['public_key'], ENT_QUOTES, 'UTF-8') ?>"
+                    data-emailjs-service-id="<?= htmlspecialchars($emailConfig['service_id'], ENT_QUOTES, 'UTF-8') ?>"
+                    data-emailjs-template-id="<?= htmlspecialchars($emailConfig['template_id'], ENT_QUOTES, 'UTF-8') ?>"
+                    <?= $cartItems === [] ? 'disabled' : '' ?>
+                >
                     Place Order
                 </button>
             </aside>

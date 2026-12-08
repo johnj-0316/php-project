@@ -44,9 +44,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     exit;
 }
 
-$cartProductIds = $currentUser === null
+$cartQuantities = $currentUser === null
     ? []
-    : getUserCartProductIds($pdo, (int) $currentUser['id']);
+    : getUserCartQuantities($pdo, (int) $currentUser['id']);
+$cartProductIds = array_keys($cartQuantities);
 
 // pagination variables
 

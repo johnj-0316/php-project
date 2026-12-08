@@ -5,6 +5,7 @@
 // connection for the current request.
 
 require_once dirname(__DIR__) . '/db/config/database.php';
+loadEnvironmentFile(dirname(__DIR__) . '/.env');
 require_once __DIR__ . '/config/app.php';
 
 require_once __DIR__ . '/repositories/cartRepository.php';

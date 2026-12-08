@@ -23,6 +23,11 @@ function getUserCartProductIds(PDO $pdo, int $userId): array
     return findCartProductIdsByUser($pdo, $userId);
 }
 
+function getUserCartQuantities(PDO $pdo, int $userId): array
+{
+    return findCartQuantitiesByUser($pdo, $userId);
+}
+
 function changeCartItemQuantity(
     PDO $pdo,
     int $userId,
@@ -94,7 +99,20 @@ function setCartItemQuantity(
         $item = findCartItemForUpdate($pdo, $userId, $productId);
 
         if ($item === null) {
-            throw new InvalidArgumentException('The cart item does not exist.');
+            if ($requestedQuantity === 0) {
+                if ($ownsTransaction) {
+                    $pdo->commit();
+                }
+
+                return ['quantity' => 0, 'removed' => true];
+            }
+
+            addCartItem($pdo, $userId, $productId);
+            $item = findCartItemForUpdate($pdo, $userId, $productId);
+
+            if ($item === null) {
+                throw new InvalidArgumentException('The cart item does not exist.');
+            }
         }
 
         $quantity = min($requestedQuantity, (int) $item['stock_quantity']);

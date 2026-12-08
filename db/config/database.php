@@ -6,7 +6,7 @@ declare(strict_types=1);
  * Load simple KEY=VALUE entries for local use without an external package.
  * Render supplies the same values through its Environment settings.
  */
-function loadDatabaseEnvironment(string $path): void {
+function loadEnvironmentFile(string $path): void {
     if (!is_file($path)) {
         return;
     }
@@ -35,7 +35,7 @@ function loadDatabaseEnvironment(string $path): void {
 }
 
 function databaseConnection(): PDO {
-    loadDatabaseEnvironment(dirname(__DIR__) . '/credentials/.env');
+    loadEnvironmentFile(dirname(__DIR__) . '/credentials/.env');
 
     $databaseUrl = getenv('DATABASE_URL');
 

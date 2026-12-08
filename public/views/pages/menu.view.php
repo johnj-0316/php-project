@@ -106,7 +106,7 @@
                         Showing <?= $shownItems ?> out of <?= $totalItems ?> items
                     </p>
 
-                    <section class="product-grid">
+                    <section class="product-grid" data-debounce-ms="<?= cartConfig()['quantity_debounce_ms'] ?>">
                         <?php foreach ($products as $product): ?>
                             <?php require $publicRoot . '/components/product-card.php'; ?>
                         <?php endforeach; ?>

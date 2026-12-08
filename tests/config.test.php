@@ -35,6 +35,7 @@ function expectInvalidRegistration(
 $config = authConfig();
 $menuConfig = menuConfig();
 $cartConfig = cartConfig();
+$emailConfig = emailJsConfig();
 
 assertConfigValue(
     $config['cookie_name'] === 'meluvfud_session',
@@ -81,6 +82,10 @@ assertConfigValue(
 assertConfigValue(
     $cartConfig['quantity_debounce_ms'] === 2000,
     'The configured cart quantity debounce must be 2000 milliseconds.'
+);
+assertConfigValue(
+    array_keys($emailConfig) === ['public_key', 'service_id', 'template_id'],
+    'The EmailJS configuration keys are incomplete.'
 );
 
 $emailRangeMessage = "Email must be between {$config['email_min_length']} and "

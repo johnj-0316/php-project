@@ -23,6 +23,11 @@ function appConfig(): array
             'tax_rate' => 0.06625,
             'quantity_debounce_ms' => 2000,
         ],
+        'emailjs' => [
+            'public_key' => (string) (getenv('EMAILJS_PUBLIC_KEY') ?: ''),
+            'service_id' => (string) (getenv('EMAILJS_SERVICE_ID') ?: ''),
+            'template_id' => (string) (getenv('EMAILJS_TEMPLATE_ID') ?: ''),
+        ],
     ];
 }
 
@@ -39,4 +44,9 @@ function menuConfig(): array
 function cartConfig(): array
 {
     return appConfig()['cart'];
+}
+
+function emailJsConfig(): array
+{
+    return appConfig()['emailjs'];
 }

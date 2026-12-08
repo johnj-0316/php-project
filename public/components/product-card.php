@@ -4,6 +4,7 @@
 // Interacts with ../views/logic/menu.php, ../../src/services/menuService.php,
 // ../assets/js/catalog.js, and ../assets/js/cart.js.
 $isInCart = in_array((int) $product['id'], $cartProductIds, true);
+$cartQuantity = $cartQuantities[(int) $product['id']] ?? 0;
 ?>
 <article
     class="product-card"
@@ -46,12 +47,19 @@ $isInCart = in_array((int) $product['id'], $cartProductIds, true);
         </div>
 
         <div class="product-card__footer">
-            <button
-                class="product-card__add"
-                type="button"
-                data-product-id="<?= (int) $product['id'] ?>"
-                <?= $isInCart ? 'disabled' : '' ?>
-            ><?= $isInCart ? 'Added' : 'Add to order' ?></button>
+            <?php if ($isInCart): ?>
+                <div class="product-card__quantity-control">
+                    <button type="button" data-change="-1">&minus;</button>
+                    <span class="product-card__quantity-value"><?= $cartQuantity ?></span>
+                    <button type="button" data-change="1">&plus;</button>
+                </div>
+            <?php else: ?>
+                <button
+                    class="product-card__add"
+                    type="button"
+                    data-product-id="<?= (int) $product['id'] ?>"
+                >Add to order</button>
+            <?php endif; ?>
         </div>
     </div>
 </article>

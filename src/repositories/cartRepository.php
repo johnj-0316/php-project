@@ -71,6 +71,25 @@ function findCartProductIdsByUser(PDO $pdo, int $userId): array
     return array_map('intval', $statement->fetchAll(PDO::FETCH_COLUMN));
 }
 
+function findCartQuantitiesByUser(PDO $pdo, int $userId): array
+{
+    $statement = $pdo->prepare(
+        "SELECT cart_items.product_id, cart_items.quantity
+         FROM cart_items
+         JOIN customers ON customers.id = cart_items.customer_id
+         WHERE customers.user_id = :user_id"
+    );
+    $statement->execute(['user_id' => $userId]);
+
+    $quantities = [];
+
+    foreach ($statement->fetchAll() as $item) {
+        $quantities[(int) $item['product_id']] = (int) $item['quantity'];
+    }
+
+    return $quantities;
+}
+
 function findCartItemForUpdate(PDO $pdo, int $userId, int $productId): ?array
 {
     $statement = $pdo->prepare(
