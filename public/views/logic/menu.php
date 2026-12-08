@@ -9,6 +9,8 @@ $publicRoot = dirname(__DIR__, 2);
 
 require_once $projectRoot . '/src/bootstrap.php';
 
+$sessionToken = (string) ($_COOKIE[authConfig()['cookie_name']] ?? '');
+$currentUser = getAuthenticatedUser($pdo, $sessionToken);
 $products = getMenuProducts($pdo);
 $pageTitle = 'meluvfud';
 

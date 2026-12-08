@@ -12,19 +12,21 @@
     >
 
     <div class="product-card__content">
-        <p class="product-card__category">
-            <?= htmlspecialchars($product['category_name'] ?? 'Food', ENT_QUOTES, 'UTF-8') ?>
-        </p>
-        <h2 class="product-card__name">
+        <p class="product-card__name">
             <?= htmlspecialchars($product['name'], ENT_QUOTES, 'UTF-8') ?>
-        </h2>
-        <p class="product-card__description">
-            <?= htmlspecialchars($product['description'] ?? '', ENT_QUOTES, 'UTF-8') ?>
         </p>
 
+        <div class="product-card__meta">
+            <p class="product-card__category">
+                <?= htmlspecialchars($product['category_name'] ?? 'Food', ENT_QUOTES, 'UTF-8') ?>
+            </p>
+            <p class="product-card__price">
+                $<?= number_format((float) $product['price'], 2) ?>
+            </p>
+        </div>
+
         <div class="product-card__footer">
-            <strong>$<?= number_format((float) $product['price'], 2) ?></strong>
-            <button type="button">Add to order</button>
+            <button class="product-card__add" type="button">Add to order</button>
         </div>
     </div>
 </article>
