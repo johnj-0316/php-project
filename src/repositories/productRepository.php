@@ -1,9 +1,9 @@
 <?php
 
 // src/repositories/productRepository.php
-// This functional module will query products and categories, perform catalog
+// This functional module will query products and categories, perform menu
 // search/filter/sort queries, and update inventory in PostgreSQL.
-// Interacts with db/config/database.php, catalogService.php, and
+// Interacts with db/config/database.php, menuService.php, and
 // checkoutService.php.
 
 function findAvailableProducts(PDO $pdo): array

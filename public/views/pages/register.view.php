@@ -1,7 +1,7 @@
 <?php
 
-// src/views/auth/register.view.php
-// Renders values prepared by public/auth/register.php and includes shared public components.
+// public/views/pages/register.view.php
+// Renders values prepared by ../logic/register.php and includes shared public components.
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -60,7 +60,7 @@
                 </div>
 
                 <button class="auth-form__submit" type="submit">Sign up</button>
-                <a class="auth-form__account-link" href="/auth/login.php">I signed up before!</a>
+                <a class="auth-form__account-link" href="/views/logic/login.php">I signed up before!</a>
             </form>
         </section>
     </main>

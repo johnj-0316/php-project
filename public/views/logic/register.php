@@ -1,11 +1,11 @@
 <?php
 
-// public/auth/register.php
-// Interacts with ../../src/services/registerService.php and
-// ../../src/views/auth/register.view.php.
+// public/views/logic/register.php
+// Interacts with ../../../src/services/registerService.php and
+// ../pages/register.view.php.
 
-$projectRoot = dirname(__DIR__, 2);
-$publicRoot = dirname(__DIR__);
+$projectRoot = dirname(__DIR__, 3);
+$publicRoot = dirname(__DIR__, 2);
 // DON'T DELETE
 
 $pageTitle = 'Sign up | meluvfud';
@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'samesite' => 'Lax',
         ]);
 
-        header('Location: /index.php');
+        header('Location: /views/logic/menu.php');
         exit;
 
     // error catching
@@ -59,5 +59,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-require $projectRoot . '/src/views/auth/register.view.php';
+require dirname(__DIR__) . '/pages/register.view.php';
 

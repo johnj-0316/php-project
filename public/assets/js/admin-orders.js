@@ -1,3 +1,3 @@
 // public/assets/js/admin-orders.js
-// Interacts with public/admin/orders.php.
+// Interacts with public/views/logic/admin/orders.php.
 

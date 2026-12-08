@@ -13,9 +13,9 @@ require_once __DIR__ . '/repositories/productRepository.php';
 require_once __DIR__ . '/repositories/sessionRepository.php';
 require_once __DIR__ . '/repositories/userRepository.php';
 
-require_once __DIR__ . '/services/catalogService.php';
 require_once __DIR__ . '/services/checkoutService.php';
 require_once __DIR__ . '/services/loginService.php';
+require_once __DIR__ . '/services/menuService.php';
 require_once __DIR__ . '/services/registerService.php';
 
 $pdo = databaseConnection();
