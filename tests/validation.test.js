@@ -4,9 +4,11 @@ const {
     validatePassword,
 } = require("../public/assets/js/auth.js");
 
-function createInput(value, typeMismatch = false) {
+function createInput(value, typeMismatch = false, minLength = 15, maxLength = 50) {
     return {
         value,
+        minLength,
+        maxLength,
         validity: { typeMismatch },
         validationMessage: "",
         setCustomValidity(message) {
@@ -63,14 +65,14 @@ expectValidationMessage(
 expectValidationMessage(
     "valid eight-character password",
     validatePassword,
-    createInput("12345678"),
+    createInput("12345678", false, 8),
     ""
 );
 
 expectValidationMessage(
     "password shorter than eight characters",
     validatePassword,
-    createInput("1234567"),
+    createInput("1234567", false, 8),
     "Password must be at least 8 characters."
 );
 
