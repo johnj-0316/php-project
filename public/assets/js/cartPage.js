@@ -40,6 +40,7 @@ function initializeCartQuantity() {
     const cartList = document.querySelector(".cart-list");
     const checkoutSummary = document.querySelector(".checkout-summary");
     const placeOrderButton = document.querySelector(".cart-summary__place-order");
+    const emptyState = cartList?.querySelector(".empty-state");
 
     if (!cartList || !checkoutSummary || !placeOrderButton) {
         return;
@@ -51,12 +52,21 @@ function initializeCartQuantity() {
     let updateTimer;
     let activeRequests = 0;
 
+    // button state checker after timer ends or cart updates
+
     const syncPlaceOrderState = () => {
-        placeOrderButton.disabled = pendingUpdates.size > 0 || activeRequests > 0;
-        placeOrderButton.textContent = placeOrderButton.disabled
+        const isUpdating = pendingUpdates.size > 0 || activeRequests > 0;
+        const isCartEmpty = cartList.querySelector(
+            ".cart-item:not([hidden])"
+        ) === null;
+
+        placeOrderButton.disabled = isUpdating || isCartEmpty;
+        placeOrderButton.textContent = isUpdating
             ? "Processing..."
             : "Place Order";
     };
+
+    // ui update after writes
 
     const updateSummaryLine = (productId, quantity, unitPrice) => {
         const summaryItem = document.querySelector(
@@ -85,6 +95,10 @@ function initializeCartQuantity() {
         );
 
         updateCheckoutSummary(totals);
+
+        if (emptyState) {
+            emptyState.hidden = items.length > 0;
+        }
     };
 
     const persistQuantity = async (cartItem, version) => {

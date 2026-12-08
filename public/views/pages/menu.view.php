@@ -9,6 +9,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?></title>
+    <?php require $publicRoot . '/components/fontawesome.php'; ?>
     <link rel="stylesheet" href="<?= htmlspecialchars(assetUrl($publicRoot, '/assets/css/app.css'), ENT_QUOTES, 'UTF-8') ?>">
     <script src="<?= htmlspecialchars(assetUrl($publicRoot, '/assets/js/catalog.js'), ENT_QUOTES, 'UTF-8') ?>" defer></script>
     <script src="<?= htmlspecialchars(assetUrl($publicRoot, '/assets/js/menuCart.js'), ENT_QUOTES, 'UTF-8') ?>" defer></script>
@@ -90,7 +91,14 @@
                     </form>
 
                     <div class="menu-toolbar__actions">
-                        <button class="menu-sort-direction" type="button" data-direction="asc">Asc</button>
+                        <button
+                            class="menu-sort-direction"
+                            type="button"
+                            data-direction="asc"
+                            title="Ascending"
+                        >
+                            <i class="fa-solid fa-arrow-up-short-wide"></i>
+                        </button>
                         <select class="menu-sort" name="sort_by">
                             <option value="name">Name</option>
                             <option value="price">Price</option>
@@ -111,6 +119,9 @@
                             <?php require $publicRoot . '/components/product-card.php'; ?>
                         <?php endforeach; ?>
                     </section>
+
+                    <?php $emptyStateHidden = $products !== []; ?>
+                    <?php require $publicRoot . '/components/empty.php'; ?>
                 </div>
 
                 <?php if ($pagination['is_visible']): ?>

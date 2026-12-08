@@ -44,3 +44,11 @@ function findUserBySessionHash(PDO $pdo, string $sessionHash): ?array
     return $user === false ? null : $user;
 }
 
+function deleteUserSession(PDO $pdo, string $sessionHash): void
+{
+    $statement = $pdo->prepare(
+        'DELETE FROM user_sessions WHERE session_id_hash = :session_id_hash'
+    );
+    $statement->execute(['session_id_hash' => $sessionHash]);
+}
+

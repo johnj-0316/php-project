@@ -9,6 +9,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?></title>
+    <?php require $publicRoot . '/components/fontawesome.php'; ?>
     <link rel="stylesheet" href="/assets/css/app.css">
     <script src="/assets/js/auth.js" defer></script>
 </head>
@@ -16,7 +17,11 @@
     <?php require $publicRoot . '/components/header.php'; ?>
 
     <main class="site-main auth-page">
-        <section>
+        <section class="auth-panel auth-panel--media">
+            <img
+                src="<?= htmlspecialchars(assetUrl($publicRoot, '/assets/auth.gif'), ENT_QUOTES, 'UTF-8') ?>"
+                alt="Let's eat"
+            >
         </section>
 
         <section class="auth-panel auth-panel--form">

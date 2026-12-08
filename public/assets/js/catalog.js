@@ -82,6 +82,7 @@ function initializeMenuFilters() {
     const form = document.querySelector(".filter-form");
     const cards = [...document.querySelectorAll(".product-card")];
     const resultCount = document.querySelector(".product-results__count");
+    const emptyState = document.querySelector(".product-results .empty-state");
 
     if (!form || !resultCount) {
         return;
@@ -114,6 +115,10 @@ function initializeMenuFilters() {
 
         resultCount.textContent =
             `Showing ${visibleItems} out of ${resultCount.dataset.totalItems} items`;
+
+        if (emptyState) {
+            emptyState.hidden = visibleItems > 0;
+        }
     };
 
     // every time we update the filter, it will apply them automatically
@@ -124,6 +129,8 @@ function initializeMenuFilters() {
     maximumPriceInput.addEventListener("input", applyFilters);
     applyFilters();
 }
+
+// basically comparator class in java
 
 function compareMenuProducts(left, right, sortBy, direction) {
     const multiplier = direction === "desc" ? -1 : 1;
@@ -141,6 +148,8 @@ function compareMenuProducts(left, right, sortBy, direction) {
 
     return comparison * multiplier;
 }
+
+// reactive sort button using function
 
 function initializeMenuSorting() {
     const grid = document.querySelector(".product-grid");
@@ -169,7 +178,12 @@ function initializeMenuSorting() {
     directionButton.addEventListener("click", () => {
         const isAscending = directionButton.dataset.direction === "asc";
         directionButton.dataset.direction = isAscending ? "desc" : "asc";
-        directionButton.textContent = isAscending ? "Desc" : "Asc";
+        directionButton.title = isAscending
+            ? "Descending"
+            : "Ascending";
+        directionButton.querySelector("i").className = isAscending
+            ? "fa-solid fa-arrow-down-wide-short"
+            : "fa-solid fa-arrow-up-short-wide";
         applySorting();
     });
 }

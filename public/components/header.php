@@ -9,7 +9,6 @@
         <a class="site-logo" href="/">meluvfud</a>
 
         <div class="site-nav__actions">
-            <a class="site-nav__link" href="/views/logic/menu.php">Browse Menu</a>
             <a class="button site-nav__button" href="/views/logic/login.php">Order Now</a>
         </div>
     </nav>
