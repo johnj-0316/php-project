@@ -2,7 +2,7 @@
 
 // public/components/header.php
 // Interacts with ../index.php, ../views/logic/menu.php, cart.php, login.php, logout.php,
-// ../assets/css/app.css, and ../assets/js/cart.js.
+// ../assets/css/app.css.
 ?>
 <header class="site-header">
     <nav class="site-nav">

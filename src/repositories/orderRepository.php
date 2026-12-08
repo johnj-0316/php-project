@@ -36,22 +36,15 @@ function insertOrder(
     float $taxRate
 ): int {
     $statement = $pdo->prepare(
-        "WITH next_order AS (
-            SELECT nextval(pg_get_serial_sequence('orders', 'id')) AS id
-         )
-         INSERT INTO orders (
-            id,
-            order_number,
+        "INSERT INTO orders (
             customer_id,
             fulfillment_method_id,
             status_id,
             tax_rate
          )
-         SELECT next_order.id, next_order.id::text, :customer_id,
-                fulfillment_methods.id,
+         SELECT :customer_id, fulfillment_methods.id,
                 order_statuses.id, :tax_rate
-         FROM next_order
-         CROSS JOIN fulfillment_methods
+         FROM fulfillment_methods
          CROSS JOIN order_statuses
          WHERE fulfillment_methods.name = 'pickup'
            AND order_statuses.name = 'pending'
@@ -134,5 +127,50 @@ function createOrderNotification(
         'order_id' => $orderId,
         'recipient_email' => $recipientEmail,
     ]);
+}
+
+function findRecentOrdersByUser(PDO $pdo, int $userId, int $limit = 9): array
+{
+    $statement = $pdo->prepare(
+        "SELECT
+            orders.id,
+            orders.created_at,
+            SUM(order_items.quantity)::INTEGER AS item_count,
+            SUM(order_items.unit_price * order_items.quantity)
+                + ROUND(
+                    SUM(order_items.unit_price * order_items.quantity)
+                    * orders.tax_rate,
+                    2
+                ) AS total_price,
+            JSON_AGG(
+                JSON_BUILD_OBJECT(
+                    'name', products.name,
+                    'quantity', order_items.quantity
+                )
+                ORDER BY order_items.id
+            ) AS items
+         FROM orders
+         JOIN customers ON customers.id = orders.customer_id
+         JOIN order_items ON order_items.order_id = orders.id
+         JOIN products ON products.id = order_items.product_id
+         WHERE customers.user_id = :user_id
+         GROUP BY orders.id
+         ORDER BY orders.created_at DESC, orders.id DESC
+         LIMIT :limit"
+    );
+    $statement->bindValue('user_id', $userId, PDO::PARAM_INT);
+    $statement->bindValue('limit', $limit, PDO::PARAM_INT);
+    $statement->execute();
+
+    $orders = $statement->fetchAll();
+
+    foreach ($orders as &$order) {
+        $order['id'] = (int) $order['id'];
+        $order['item_count'] = (int) $order['item_count'];
+        $order['items'] = json_decode($order['items'], true, 512, JSON_THROW_ON_ERROR);
+    }
+    unset($order);
+
+    return $orders;
 }
 

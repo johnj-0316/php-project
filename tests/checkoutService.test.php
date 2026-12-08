@@ -49,9 +49,9 @@ try {
          JOIN order_items ON order_items.order_id = orders.id
          JOIN order_notifications ON order_notifications.order_id = orders.id
          JOIN products ON products.id = order_items.product_id
-         WHERE orders.order_number = :order_number"
+         WHERE orders.id = :order_id"
     );
-    $statement->execute(['order_number' => $order['order_id']]);
+    $statement->execute(['order_id' => (int) $order['order_id']]);
     $savedOrder = $statement->fetch();
 
     if (
@@ -62,6 +62,18 @@ try {
         || (int) $savedOrder['cart_count'] !== 0
     ) {
         throw new RuntimeException('The checkout transaction did not persist correctly.');
+    }
+
+    $recentOrders = findRecentOrdersByUser($pdo, $userId);
+
+    if (
+        count($recentOrders) !== 1
+        || $recentOrders[0]['id'] !== (int) $order['order_id']
+        || $recentOrders[0]['item_count'] !== 2
+        || number_format((float) $recentOrders[0]['total_price'], 2) !== $order['cost']['total']
+        || count($recentOrders[0]['items']) !== 1
+    ) {
+        throw new RuntimeException('The customer order history is incorrect.');
     }
 
     echo "Checkout service tests passed.\n";

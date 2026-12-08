@@ -2,7 +2,7 @@
 
 // public/components/product-card.php
 // Interacts with ../views/logic/menu.php, ../../src/services/menuService.php,
-// ../assets/js/catalog.js, and ../assets/js/cart.js.
+// ../assets/js/catalog.js, and ../assets/js/menuCart.js.
 $isInCart = in_array((int) $product['id'], $cartProductIds, true);
 $cartQuantity = $cartQuantities[(int) $product['id']] ?? 0;
 ?>

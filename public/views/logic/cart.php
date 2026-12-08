@@ -2,7 +2,7 @@
 
 // public/views/logic/cart.php
 // Prepares the cart page and renders ../pages/cart.view.php.
-// Interacts with ../../components/cart-item.php, ../../assets/js/cart.js, and checkout.php.
+// Interacts with ../../components/cart-item.php and ../../assets/js/cartPage.js.
 
 $projectRoot = dirname(__DIR__, 3);
 $publicRoot = dirname(__DIR__, 2);
@@ -28,26 +28,6 @@ if ($currentUser === null) {
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     header('Content-Type: application/json');
-
-    if (($_POST['action'] ?? '') === 'place_order') {
-        try {
-            $order = createCheckoutOrder(
-                $pdo,
-                (int) $currentUser['id'],
-                cartConfig()['tax_rate']
-            );
-
-            echo json_encode(['success' => true, 'order' => $order]);
-        } catch (InvalidArgumentException $exception) {
-            http_response_code(422);
-            echo json_encode(['success' => false, 'message' => $exception->getMessage()]);
-        } catch (Throwable $exception) {
-            http_response_code(500);
-            echo json_encode(['success' => false, 'message' => 'Unable to place the order.']);
-        }
-
-        exit;
-    }
 
     $productId = filter_input(INPUT_POST, 'product_id', FILTER_VALIDATE_INT);
     $quantity = filter_input(INPUT_POST, 'quantity', FILTER_VALIDATE_INT);

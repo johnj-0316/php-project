@@ -2,7 +2,7 @@
 
 // public/components/authenticated-header.php
 // Renders navigation for a signed-in user prepared by a page controller.
-// Interacts with ../views/logic/cart.php and the future customer orders/profile pages.
+// Interacts with ../views/logic/cart.php, orders.php, and the future profile page.
 ?>
 <header class="site-header">
     <nav class="site-nav">
@@ -13,7 +13,7 @@
             <a class="site-nav__link" href="/views/logic/cart.php">
                 Cart
             </a>
-            <a class="site-nav__link" href="#">My Orders</a>
+            <a class="site-nav__link" href="/views/logic/orders.php">My Orders</a>
             <a class="site-nav__link" href="#">
                 <?= htmlspecialchars($currentUser['email'], ENT_QUOTES, 'UTF-8') ?>
             </a>

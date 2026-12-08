@@ -1,6 +1,5 @@
 CREATE TABLE orders (
     id                    BIGSERIAL PRIMARY KEY,
-    order_number          VARCHAR(30) NOT NULL UNIQUE,
     customer_id           BIGINT NOT NULL REFERENCES customers(id) ON DELETE RESTRICT,
     fulfillment_method_id SMALLINT NOT NULL REFERENCES fulfillment_methods(id) ON DELETE RESTRICT,
     status_id             SMALLINT NOT NULL REFERENCES order_statuses(id) ON DELETE RESTRICT,

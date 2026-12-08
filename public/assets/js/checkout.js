@@ -1,5 +1,5 @@
 // Places the current cart order, then sends its confirmation through EmailJS.
-// Interacts with cart.php, cart.js, and the external EmailJS browser SDK.
+// Interacts with checkout.php, cartPage.js, and the external EmailJS browser SDK.
 
 function initializeCheckout() {
     const placeOrderButton = document.querySelector(".cart-summary__place-order");
@@ -19,13 +19,11 @@ function initializeCheckout() {
         placeOrderButton.textContent = "Placing order...";
 
         try {
-            const response = await fetch("/views/logic/cart.php", {
+            const response = await fetch("/views/logic/checkout.php", {
                 method: "POST",
                 headers: {
                     Accept: "application/json",
-                    "Content-Type": "application/x-www-form-urlencoded",
                 },
-                body: new URLSearchParams({ action: "place_order" }).toString(),
             });
             const result = await response.json();
 
@@ -59,14 +57,14 @@ function initializeCheckout() {
 
             placeOrderButton.textContent = `Order ${placedOrder.order_id} placed`;
             window.setTimeout(() => {
-                window.location.assign("/views/logic/menu.php");
+                window.location.assign("/views/logic/orders.php");
             }, 1500);
         } catch (error) {
             if (placedOrder !== null) {
                 placeOrderButton.textContent = `Order ${placedOrder.order_id} placed`;
                 window.alert(error.message);
                 window.setTimeout(() => {
-                    window.location.assign("/views/logic/menu.php");
+                    window.location.assign("/views/logic/orders.php");
                 }, 1500);
                 return;
             }

@@ -1,5 +1,5 @@
 const assert = require("node:assert/strict");
-const { calculateCartTotals } = require("../public/assets/js/cart.js");
+const { calculateCartTotals } = require("../public/assets/js/cartPage.js");
 
 assert.deepEqual(
     calculateCartTotals([
