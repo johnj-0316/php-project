@@ -530,6 +530,24 @@ input[type="submit"]:focus-visible {
     gap: var(--space-2);
 }
 
+.admin-products__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.admin-products__new {
+    color: var(--color-text);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+    white-space: nowrap;
+}
+
+.admin-products__new:hover {
+    color: var(--color-text-muted);
+}
+
 .admin-products__toolbar h1,
 .admin-products__count,
 .admin-product p {
@@ -651,6 +669,41 @@ input[type="submit"]:focus-visible {
 .admin-product__save {
     grid-column: 1 / -1;
     width: 100%;
+}
+
+/* Admin add product */
+
+.admin-add-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    width: min(100%, 32rem);
+    margin: var(--space-2) auto 0;
+    padding: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    background: var(--color-surface);
+}
+
+.admin-add-form h2 {
+    margin: 0;
+}
+
+.admin-add-form select,
+.admin-add-form textarea {
+    width: 100%;
+    padding: var(--space);
+    border: 1px solid var(--color-border);
+    border-radius: 0.25rem;
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+}
+
+.admin-add-form__row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
 }
 
 /* Cart */

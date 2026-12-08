@@ -214,6 +214,49 @@ function updateProductDetails(
     return $product;
 }
 
+function createProduct(
+    PDO $pdo,
+    int $categoryId,
+    string $name,
+    string $description,
+    string $price,
+    int $stockQuantity,
+    string $imageUrl
+): int {
+    $statement = $pdo->prepare(
+        "INSERT INTO products (
+            category_id,
+            name,
+            description,
+            price,
+            stock_quantity,
+            image_url,
+            is_available
+         )
+         VALUES (
+            :category_id,
+            :name,
+            :description,
+            :price,
+            :stock_quantity,
+            :image_url,
+            :availability_stock > 0
+         )
+         RETURNING id"
+    );
+    $statement->execute([
+        'category_id' => $categoryId,
+        'name' => $name,
+        'description' => $description,
+        'price' => $price,
+        'stock_quantity' => $stockQuantity,
+        'image_url' => $imageUrl,
+        'availability_stock' => $stockQuantity,
+    ]);
+
+    return (int) $statement->fetchColumn();
+}
+
 // soft delete: keeps the row for order history; a trigger clears it from carts
 
 function softDeleteProduct(PDO $pdo, int $productId): void

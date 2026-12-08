@@ -17,16 +17,19 @@
         <section class="admin-products">
             <div class="admin-products__toolbar">
                 <h2>Products</h2>
-                <form class="menu-search" action="" method="get">
-                    <input
-                        name="search"
-                        type="search"
-                        placeholder="Search products"
-                        value="<?= htmlspecialchars($search, ENT_QUOTES, 'UTF-8') ?>"
-                        maxlength="<?= menuConfig()['search_max_length'] ?>"
-                        data-debounce-ms="<?= menuConfig()['search_debounce_ms'] ?>"
-                    >
-                </form>
+                <div class="admin-products__actions">
+                    <a class="admin-products__new" href="/views/logic/admin/add.php">+ New Item</a>
+                    <form class="menu-search" action="" method="get">
+                        <input
+                            name="search"
+                            type="search"
+                            placeholder="Search products"
+                            value="<?= htmlspecialchars($search, ENT_QUOTES, 'UTF-8') ?>"
+                            maxlength="<?= menuConfig()['search_max_length'] ?>"
+                            data-debounce-ms="<?= menuConfig()['search_debounce_ms'] ?>"
+                        >
+                    </form>
+                </div>
             </div>
 
             <p
