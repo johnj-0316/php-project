@@ -215,6 +215,17 @@ input[type="submit"]:focus-visible {
     gap: var(--space-2);
 }
 
+.menu-sort {
+    padding: var(--button-padding-block) var(--button-padding-inline);
+    border: none;
+    background: transparent;
+    color: var(--color-text-muted);
+    text-decoration: underline;
+    text-underline-offset: 0.1rem;
+    font: inherit;
+    line-height: 1;
+}
+
 .menu-toolbar__clear {
     color: var(--color-text-muted);
     text-decoration: underline;
@@ -291,6 +302,19 @@ input[type="submit"]:focus-visible {
     font: inherit;
 }
 
+.product-results {
+    position: relative;
+}
+
+.product-results__count {
+    position: absolute;
+    top: 0;
+    right: 0;
+    transform: translateY(calc(-100% - var(--space)));
+    margin: 0;
+    color: var(--color-text-muted);
+}
+
 .product-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -298,6 +322,8 @@ input[type="submit"]:focus-visible {
 }
 
 .product-card {
+    display: flex;
+    flex-direction: column;
     overflow: hidden;
     border: 1px solid var(--color-border);
     border-radius: 0.75rem;
@@ -312,25 +338,46 @@ input[type="submit"]:focus-visible {
 }
 
 .product-card__content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
     padding: var(--space-2);
 }
 
-.product-card__category {
+.product-card__category,
+.product-card__stock {
     margin: 0;
     color: var(--color-text-muted);
 }
 
 .product-card__name {
-    margin-bottom: calc(var(--space) / 2);
+    margin-bottom: calc(var(--space) / 4);
     font-size: var(--font-size-item-heading);
     font-weight: 700;
 }
 
 .product-card__meta {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
     gap: calc(var(--space) / 2);
+}
+
+.product-card__availability {
+    display: flex;
+    align-items: center;
+    gap: var(--space);
+}
+
+.product-card__availability-separator {
+    color: var(--color-text-muted);
+}
+
+.product-card__description {
+    margin: 0;
+    padding-block: var(--space);
+    color: var(--color-text-muted);
 }
 
 .product-card__footer {
@@ -338,11 +385,12 @@ input[type="submit"]:focus-visible {
     flex-direction: column;
     align-items: stretch;
     gap: var(--space);
-    margin-top: var(--space-2);
+    margin-top: auto;
+    padding-top: var(--space-2);
 }
 
 .product-card__price {
-    margin: 0;
+    margin: auto 0 0;
     font-size: var(--font-size-item-heading);
     font-weight: 400;
     line-height: 1.2;
@@ -350,6 +398,31 @@ input[type="submit"]:focus-visible {
 
 .product-card__add {
     width: 100%;
+    margin-top: auto;
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+}
+
+.pagination a,
+.pagination span {
+    min-width: 2rem;
+    text-align: center;
+    text-underline-offset: 0.25rem;
+}
+
+.pagination__current {
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.pagination__disabled {
+    color: var(--color-text-muted);
 }
 
 /* Authentication */

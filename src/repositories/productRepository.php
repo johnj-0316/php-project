@@ -6,9 +6,58 @@
 // Interacts with db/config/database.php, menuService.php, and
 // checkoutService.php.
 
-function findAvailableProducts(PDO $pdo): array
+function productSearchPattern(string $search): string
 {
-    $statement = $pdo->query(
+    $escapedSearch = str_replace(
+        ['\\', '%', '_'],
+        ['\\\\', '\\%', '\\_'],
+        $search
+    );
+
+    return '%' . $escapedSearch . '%';
+}
+
+function countAvailableProducts(PDO $pdo, string $search = ''): int
+{
+    $searchCondition = $search === ''
+        ? ''
+        : " AND (
+                products.name ILIKE :name_search ESCAPE E'\\\\'
+                OR products.description ILIKE :description_search ESCAPE E'\\\\'
+            )";
+
+    $statement = $pdo->prepare(
+        "SELECT COUNT(*)
+         FROM products
+         WHERE products.is_available = TRUE
+           AND products.stock_quantity > 0{$searchCondition}"
+    );
+
+    if ($search !== '') {
+        $pattern = productSearchPattern($search);
+        $statement->bindValue('name_search', $pattern);
+        $statement->bindValue('description_search', $pattern);
+    }
+
+    $statement->execute();
+
+    return (int) $statement->fetchColumn();
+}
+
+function findAvailableProducts(
+    PDO $pdo,
+    int $limit,
+    int $offset,
+    string $search = ''
+): array
+{
+    $searchCondition = $search === ''
+        ? ''
+        : " AND (
+                products.name ILIKE :name_search ESCAPE E'\\\\'
+                OR products.description ILIKE :description_search ESCAPE E'\\\\'
+            )";
+    $statement = $pdo->prepare(
         "SELECT
             products.id,
             products.name,
@@ -22,8 +71,21 @@ function findAvailableProducts(PDO $pdo): array
          LEFT JOIN categories ON categories.id = products.category_id
          WHERE products.is_available = TRUE
            AND products.stock_quantity > 0
-         ORDER BY categories.display_order, products.name"
+         {$searchCondition}
+         ORDER BY categories.display_order, products.name
+         LIMIT :limit
+         OFFSET :offset"
     );
+
+    if ($search !== '') {
+        $pattern = productSearchPattern($search);
+        $statement->bindValue('name_search', $pattern);
+        $statement->bindValue('description_search', $pattern);
+    }
+
+    $statement->bindValue('limit', $limit, PDO::PARAM_INT);
+    $statement->bindValue('offset', $offset, PDO::PARAM_INT);
+    $statement->execute();
 
     return $statement->fetchAll();
 }

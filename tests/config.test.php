@@ -33,6 +33,7 @@ function expectInvalidRegistration(
 }
 
 $config = authConfig();
+$menuConfig = menuConfig();
 
 assertConfigValue(
     $config['cookie_name'] === 'meluvfud_session',
@@ -58,6 +59,18 @@ assertConfigValue(
     is_int($config['session_token_bytes'])
         && $config['session_token_bytes'] >= 16,
     'The configured session token size is too small.'
+);
+assertConfigValue(
+    $menuConfig['items_per_page'] === 10,
+    'The configured menu page size must be 10.'
+);
+assertConfigValue(
+    $menuConfig['search_debounce_ms'] === 750,
+    'The configured menu search debounce must be 750 milliseconds.'
+);
+assertConfigValue(
+    $menuConfig['search_max_length'] === 100,
+    'The configured menu search length must be 100 characters.'
 );
 
 $emailRangeMessage = "Email must be between {$config['email_min_length']} and "

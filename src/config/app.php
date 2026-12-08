@@ -14,10 +14,20 @@ function appConfig(): array
             'session_lifetime_seconds' => 3600,
             'session_token_bytes' => 32,
         ],
+        'menu' => [
+            'items_per_page' => 10,
+            'search_debounce_ms' => 750,
+            'search_max_length' => 100,
+        ],
     ];
 }
 
 function authConfig(): array
 {
     return appConfig()['auth'];
+}
+
+function menuConfig(): array
+{
+    return appConfig()['menu'];
 }
