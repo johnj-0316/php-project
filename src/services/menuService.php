@@ -35,3 +35,52 @@ function getMenuPage(PDO $pdo, int $requestedPage, string $search = ''): array
         'search' => $search,
     ];
 }
+
+function getAdminMenuPage(PDO $pdo, int $requestedPage, string $search = ''): array
+{
+    $itemsPerPage = menuConfig()['items_per_page'];
+    $search = cleanMenuSearch($search);
+    $totalItems = countAdminProducts($pdo, $search);
+    $totalPages = max(1, (int) ceil($totalItems / $itemsPerPage));
+    $currentPage = min(max(1, $requestedPage), $totalPages);
+    $offset = ($currentPage - 1) * $itemsPerPage;
+    $products = findAdminProducts($pdo, $itemsPerPage, $offset, $search);
+
+    return [
+        'products' => $products,
+        'current_page' => $currentPage,
+        'total_pages' => $totalPages,
+        'total_items' => $totalItems,
+        'shown_items' => count($products),
+        'search' => $search,
+    ];
+}
+
+function buildMenuPagination(int $currentPage, int $totalPages, string $search): array
+{
+    $pageUrl = static function (int $page) use ($search): string {
+        $query = ['page' => $page];
+
+        if ($search !== '') {
+            $query['search'] = $search;
+        }
+
+        return '?' . http_build_query($query);
+    };
+    $pagination = [
+        'is_visible' => $totalPages > 1,
+        'previous_url' => $currentPage > 1 ? $pageUrl($currentPage - 1) : null,
+        'pages' => [],
+        'next_url' => $currentPage < $totalPages ? $pageUrl($currentPage + 1) : null,
+    ];
+
+    for ($page = 1; $page <= $totalPages; $page++) {
+        $pagination['pages'][] = [
+            'number' => $page,
+            'url' => $pageUrl($page),
+            'is_current' => $page === $currentPage,
+        ];
+    }
+
+    return $pagination;
+}

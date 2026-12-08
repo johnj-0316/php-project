@@ -51,6 +51,18 @@ function emailJsConfig(): array
     return appConfig()['emailjs'];
 }
 
+function isValidAuthEmail(string $email): bool
+{
+    if (str_ends_with($email, '@meluvfud')) {
+        $localPart = substr($email, 0, -strlen('@meluvfud'));
+
+        return $localPart !== ''
+            && !preg_match('/[\s@]/', $localPart);
+    }
+
+    return filter_var($email, FILTER_VALIDATE_EMAIL) !== false;
+}
+
 function assetUrl(string $publicRoot, string $assetPath): string
 {
     $filePath = $publicRoot . $assetPath;
