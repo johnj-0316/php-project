@@ -10,6 +10,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?></title>
     <?php require $publicRoot . '/components/fontawesome.php'; ?>
+    <?php require $publicRoot . '/components/favicon.php'; ?>
     <link rel="stylesheet" href="/assets/css/app.css">
     <script src="/assets/js/auth.js" defer></script>
 </head>
@@ -40,7 +41,8 @@
                         <input
                             id="signup-email"
                             name="email"
-                            type="email"
+                            type="text"
+                            inputmode="email"
                             autocomplete="email"
                             placeholder="you@example.com"
                             value="<?= htmlspecialchars($formEmail, ENT_QUOTES, 'UTF-8') ?>"

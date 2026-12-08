@@ -10,6 +10,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?></title>
     <?php require $publicRoot . '/components/fontawesome.php'; ?>
+    <?php require $publicRoot . '/components/favicon.php'; ?>
     <link rel="stylesheet" href="<?= htmlspecialchars(assetUrl($publicRoot, '/assets/css/app.css'), ENT_QUOTES, 'UTF-8') ?>">
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
     <script src="<?= htmlspecialchars(assetUrl($publicRoot, '/assets/js/cartPage.js'), ENT_QUOTES, 'UTF-8') ?>" defer></script>

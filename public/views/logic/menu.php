@@ -14,6 +14,20 @@ require_once $projectRoot . '/src/bootstrap.php';
 $sessionToken = (string) ($_COOKIE[authConfig()['cookie_name']] ?? '');
 $currentUser = getAuthenticatedUser($pdo, $sessionToken);
 
+// admins manage products on their own page
+
+if (($currentUser['role'] ?? '') === 'admin') {
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        header('Content-Type: application/json');
+        http_response_code(403);
+        echo json_encode(['success' => false, 'message' => 'Admins cannot use the cart.']);
+        exit;
+    }
+
+    header('Location: /views/logic/admin/products.php');
+    exit;
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     header('Content-Type: application/json');
 
@@ -64,33 +78,7 @@ $totalPages = $menuPage['total_pages'];
 $totalItems = $menuPage['total_items'];
 $shownItems = $menuPage['shown_items'];
 $search = $menuPage['search'];
-$pageUrl = static function (int $page) use ($search): string {
-    $query = ['page' => $page];
-
-    if ($search !== '') {
-        $query['search'] = $search;
-    }
-
-    return '?' . http_build_query($query);
-};
-$pagination = [
-    'is_visible' => $totalPages > 1,
-    'previous_url' => $currentPage > 1
-        ? $pageUrl($currentPage - 1)
-        : null,
-    'pages' => [],
-    'next_url' => $currentPage < $totalPages
-        ? $pageUrl($currentPage + 1)
-        : null,
-];
-
-for ($page = 1; $page <= $totalPages; $page++) {
-    $pagination['pages'][] = [
-        'number' => $page,
-        'url' => $pageUrl($page),
-        'is_current' => $page === $currentPage,
-    ];
-}
+$pagination = buildMenuPagination($currentPage, $totalPages, $search);
 
 $pageTitle = 'meluvfud';
 

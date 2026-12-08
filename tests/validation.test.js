@@ -35,6 +35,13 @@ expectValidationMessage(
 );
 
 expectValidationMessage(
+    "valid presentation admin email",
+    validateEmail,
+    createInput("administrator@meluvfud"),
+    ""
+);
+
+expectValidationMessage(
     "email shorter than 15 characters",
     validateEmail,
     createInput("a@b.co"),

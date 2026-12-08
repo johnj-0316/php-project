@@ -9,7 +9,7 @@ $pdo->beginTransaction();
 
 try {
     $email = 'checkout-test-' . bin2hex(random_bytes(5)) . '@example.com';
-    $userId = createCustomerUser($pdo, $email, password_hash('password', PASSWORD_DEFAULT));
+    $userId = createUser($pdo, $email, password_hash('password', PASSWORD_DEFAULT));
     $product = $pdo->query(
         "SELECT id, stock_quantity
          FROM products

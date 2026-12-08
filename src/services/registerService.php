@@ -27,7 +27,7 @@ function validateRegistrationInput(string $email, string $password): void
         );
     }
 
-    if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
+    if (!isValidAuthEmail($email)) {
         throw new InvalidArgumentException('Enter a valid email address.');
     }
 
@@ -62,7 +62,7 @@ function registerUser(PDO $pdo, string $email, string $password): array
     $pdo->beginTransaction();
 
     try {
-        $userId = createCustomerUser(
+        $userId = createUser(
             $pdo,
             $email,
             hashUserPassword($password)

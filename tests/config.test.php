@@ -112,5 +112,9 @@ validateRegistrationInput(
     'valid@example.com',
     str_repeat('p', $config['password_min_length'])
 );
+validateRegistrationInput(
+    'administrator@meluvfud',
+    str_repeat('p', $config['password_min_length'])
+);
 
 echo "Configuration tests passed.\n";
